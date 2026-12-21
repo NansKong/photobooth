@@ -1,0 +1,95 @@
+.front, .back, .left, .right, .top, .base {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(110deg, #17151042, transparent 32%, #ffead011 54%, #140b0555),
+    linear-gradient(#faf5e9, #c5c0b4 2%, #ebe6d9 22%, #868179 24%, #191917 24% 26%, transparent 26% 92%, #171817 92% 94%, #dedaca 94%, #88877f),
+    repeating-radial-gradient(ellipse at 30% 40%, #210d0033 0 .22cqw, transparent .25cqw .55cqw) 0 0 / 1.3cqw 1cqw,
+    #774532;
+  box-shadow: inset 0 0 0 .25cqw #28231566;
+}
+.front { transform: translateZ(14cqw); }
+.back { transform: rotateY(180deg) translateZ(14cqw); }
+.left, .right { width: 28%; left: 36%; }
+.left { transform: rotateY(-90deg) translateZ(50cqw); }
+.right { transform: rotateY(90deg) translateZ(50cqw); }
+.left::after, .right::after {
+  content: ''; position: absolute; inset: 34% 36% 50%; border-radius: 50%;
+  background: radial-gradient(#222 35%, #fff 37%, #817e71 60%, #151514 65%);
+}
+.top, .base {
+  top: 16cqw; height: 28cqw;
+  background: linear-gradient(125deg,#858379,#edeadd 30%,#bcb8ae 64%,#faf6eb);
+}
+.top { transform: rotateX(90deg) translateZ(30cqw); }
+.base { transform: rotateX(-90deg) translateZ(30cqw); }
+.top::after {
+  content: ''; position: absolute; inset: 21% 42%;
+  background: linear-gradient(90deg,#444,#eee 12%,#777 15%,#252526 16% 84%,#777 85%,#eee 88%,#444);
+}
+.front strong { position: absolute; top: 4%; left: 6%; font: italic bold 7cqw Georgia,serif; letter-spacing: -.4cqw; }
+.finder {
+  position: absolute; top: 4%; right: 6%; width: 16%; height: 16%; border-radius: 1.5cqw;
+  border: 1.6cqw solid #262725; background: linear-gradient(130deg,#121c20,#95b4aa 48%,#324444 49%,#172523);
+  box-shadow: 0 0 0 .45cqw #817e74, 0 .65cqw #fff;
+}
+.light {
+  position: absolute; top: 36%; left: 8%; width: 7%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(at 35% 30%,#ffb59a,#cb4024 34%,#6d130b);
+  box-shadow: 0 0 0 .7cqw #dad5ca, 0 1cqw 2cqw #25160e;
+}
+.film {
+  position: absolute; left: 37%; top: 34%; width: 26%; text-align: center;
+  background: linear-gradient(#dfac51 30%,#b03e24 30% 73%,#dfac51 73%);
+  font: bold 4cqw/1.4 monospace; border: 1.6cqw solid #21201c;
+  box-shadow: 0 .6cqw 1cqw #251712, 0 0 0 .5cqw #bfbaa9;
+}
+.film b { color: white; font-size: 6cqw; }
+.lens, .dial, .shutter {
+  position: absolute; transform-style: preserve-3d;
+  width: calc(2 * var(--radius)); aspect-ratio: 1;
+}
+.lens {
+  --radius: 22cqw; --depth: 20cqw;
+  left: 28%; top: 20%; transform: translateZ(24cqw);
+}
+.dial, .shutter {
+  --radius: 8cqw; --depth: 5cqw;
+  left: 9%; top: calc(50% - var(--radius));
+  transform: translateY(-32.5cqw) rotateX(90deg);
+}
+.shutter { left: 79%; --radius: 6cqw; }
+.facet {
+  position: absolute; top: 50%; left: 50%; height: var(--depth);
+  background: repeating-linear-gradient(90deg,#807e76,#eee .6cqw,#575754 .8cqw);
+}
+.lens .facet {
+  background: linear-gradient(#161716 4%,#dad5c6 5%,#878377 15%,#151514 16% 25%,transparent 25% 74%,#1f211f 74% 85%,#c7c2b6 86% 90%,#21211f 91%),
+    repeating-linear-gradient(90deg,#141514,#555651 .45cqw,#20201f .9cqw);
+}
+.cap {
+  position: absolute; inset: 0; border-radius: 50%; transform: translateZ(calc(var(--depth) / 2));
+  background: repeating-conic-gradient(#222 0 2deg,#bcb9ac 2deg 15deg);
+  border: .7cqw solid #54534b;
+}
+.cap::after { content: ''; position: absolute; inset: 12%; border-radius: 50%; background: #363631; }
+.shutter .cap::after { background: #c84b32; }
+.lens .cap {
+  background: radial-gradient(circle,#111 51%,#605e55 52%,#161716 54% 65%,#787873 66%,#191917 68%);
+  box-shadow: inset 0 0 0 .6cqw #252523;
+}
+.lens .cap::after {
+  inset: 17%;
+  background: radial-gradient(circle at 32% 23%,#fff9da 1%,transparent 5%),
+    radial-gradient(ellipse at 37% 30%,#b7e2d881,transparent 23%),
+    radial-gradient(circle,#060b10 23%,#294548 26%,#112125 38%,#496966 53%,#121416 65%);
+  box-shadow: inset 0 0 3cqw black;
+}
+.control {
+  position: absolute; bottom: 12px; left: 12px; z-index: 5;
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #75685966; border-radius: 50%; background: #fffaf1bc; color: #423a32;
+}
+.control:focus-visible { outline: 3px solid #91412c; }
+@media (prefers-reduced-motion: reduce) { .control { display: none; } }

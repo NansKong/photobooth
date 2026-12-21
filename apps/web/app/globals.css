@@ -327,7 +327,7 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 .secondary-action { border: 1px solid #cec5b7; background: rgba(255,255,255,.55); color: #24231f; }
 .secondary-action:hover { background: #fff; transform: translateY(-2px); }
 .hero-art {
-  position: relative; min-height: 610px; isolation: isolate;
+  position: relative; min-height: 610px; isolation: isolate; container-type: inline-size;
   border-radius: 34px;
   background: radial-gradient(circle at 56% 45%, #d9c7b6 0%, #e7dacb 46%, #efe7dc 78%);
   border: 1px solid #e0d3c3;
@@ -350,47 +350,47 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 .hero-art-note-bottom { bottom: 25px; right: 28px; display: flex; align-items: center; gap: 7px; }
 .dot-live { width: 7px; height: 7px; background: #b84f3b; border-radius: 50%; animation: live-glow 2.8s ease-in-out infinite; }
 .hero-photostrip {
-  position: absolute; z-index: 2; top: 68px; right: 18%;
-  width: 250px; padding: 12px 12px 19px; background: #f8f6f0;
-  border-radius: 4px; transform: rotate(9deg);
+  position: absolute; z-index: 2; bottom: 12%; right: 8%;
+  width: clamp(175px, 37%, 235px); padding: 1.8% 1.8% 3%; container-type: inline-size; background: #f8f6f0;
+  border-radius: 4px; transform: rotate(8deg);
   box-shadow: 0 28px 55px rgba(46, 35, 26, .25), 0 3px 8px rgba(46, 35, 26, .13);
-  animation: strip-float 6s ease-in-out infinite;
+
 }
 .strip-topline { display: flex; justify-content: space-between; font-family: 'Courier Prime', monospace; font-size: 7px; font-weight: 700; letter-spacing: .09em; margin-bottom: 8px; }
 .strip-topline span:last-child { color: #b84f3b; }
 .hero-photo {
-  position: relative; height: 126px; margin-bottom: 7px; overflow: hidden;
+  position: relative; aspect-ratio: 1.7; margin-bottom: 4%; overflow: hidden;
   background: radial-gradient(circle at 50% 12%, #a9b9a1, #496052 75%);
 }
 .hero-photo-two { background: radial-gradient(circle at 70% 12%, #d9a77e, #875b4e 75%); }
 .hero-photo-three { background: radial-gradient(circle at 40% 13%, #b8b1aa, #5f6a6e 75%); }
 .hero-photo::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.065) 0 1px, transparent 1px 4px); pointer-events: none; }
-.portrait { position: absolute; bottom: -8px; width: 110px; height: 118px; }
-.portrait-left { left: 17px; --shirt: #c7a686; --skin: #c28b68; --hair: #3b2b29; }
-.portrait-right { right: 17px; --shirt: #d0c5b1; --skin: #aa725b; --hair: #282322; }
-.portrait i { position: absolute; z-index: 2; top: 10px; left: 32px; width: 48px; height: 57px; border-radius: 47% 47% 43% 43%; background: var(--skin); transform: rotate(-7deg); box-shadow: 0 -12px 0 3px var(--hair); }
-.portrait b { position: absolute; bottom: -16px; left: 0; width: 110px; height: 78px; border-radius: 52% 52% 0 0; background: var(--shirt); }
+.portrait { position: absolute; bottom: -8px; width: 50%; height: 90%; }
+.portrait-left { left: 6%; --shirt: #c7a686; --skin: #c28b68; --hair: #3b2b29; }
+.portrait-right { right: 6%; --shirt: #d0c5b1; --skin: #aa725b; --hair: #282322; }
+.portrait i { position: absolute; z-index: 2; top: 8%; left: 27%; width: 46%; height: 48%; border-radius: 47% 47% 43% 43%; background: var(--skin); transform: rotate(-7deg); box-shadow: 0 -12px 0 3px var(--hair); }
+.portrait b { position: absolute; bottom: -12%; left: 0; width: 100%; height: 66%; border-radius: 52% 52% 0 0; background: var(--shirt); }
 .portrait-shift { transform: rotate(12deg) translateY(5px); }
 .portrait-close { transform: translateX(15px) rotate(-8deg); }
-.strip-signature { display: flex; align-items: center; justify-content: center; gap: 8px; color: #954d3a; font-family: 'Caveat', cursive; font-size: 18px; padding-top: 4px; }
-.hero-camera { position: absolute; z-index: 3; left: 7%; bottom: 65px; width: 230px; height: 188px; transform: rotate(-11deg); animation: camera-bob 6s ease-in-out infinite; }
-.camera-body {
-  position: absolute; inset: 35px 0 10px; border-radius: 22px 22px 27px 27px;
-  background: linear-gradient(140deg, #e5dfd3, #f8f5ec 43%, #c9c2b5);
-  border: 9px solid #393b37; box-shadow: 9px 16px 25px rgba(40, 36, 31, .26), inset 0 2px 4px rgba(255,255,255,.8);
+.strip-signature { display: flex; align-items: center; justify-content: center; gap: 8px; color: #954d3a; font-family: 'Caveat', cursive; font-size: 8cqi; padding-top: 4px; }
+.camera-stage {
+  position: absolute;
+  z-index: 1;
+  left: 37%;
+  top: 42%;
+  width: min(64%, 440px);
+  aspect-ratio: 400 / 240;
+  transform: translate(-50%, -50%);
+  perspective: min(192cqi, 1320px);
+  container-type: inline-size;
+  pointer-events: none;
 }
-.camera-top { position: absolute; left: 30px; top: 11px; width: 75px; height: 35px; border-radius: 9px 9px 0 0; background: #393b37; }
-.camera-top::after { content: ''; position: absolute; top: 6px; right: 7px; width: 24px; height: 13px; background: #b84f3b; border-radius: 4px; }
-.camera-viewfinder { position: absolute; top: 17px; right: 21px; width: 40px; height: 24px; border: 6px solid #393b37; border-radius: 7px; background: #b9c7b6; }
-.camera-lens { position: absolute; left: 69px; top: 23px; width: 92px; height: 92px; border-radius: 50%; background: #262b2a; border: 11px solid #585e59; box-shadow: 0 0 0 5px #b5b6ae, inset 0 0 0 7px #131d1b; animation: lens-click 5.5s ease-in-out infinite; }
-.camera-lens span { position: absolute; inset: 21px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #6d9783 0, #273f41 43%, #11181b 73%); box-shadow: inset 0 0 8px #000; }
-.camera-dot { position: absolute; left: 21px; top: 51px; width: 17px; height: 17px; background: #b84f3b; border-radius: 50%; box-shadow: 0 0 0 5px #d2cabb; }
-.camera-flash { position: absolute; z-index: 6; left: 88px; top: -65px; width: 120px; height: 120px; border-radius: 50%; background: #fff4cc; opacity: 0; filter: blur(8px); animation: shutter-flash 5.5s ease-out infinite; pointer-events: none; }
-.camera-shadow { position: absolute; z-index: -1; left: 35px; bottom: -7px; width: 210px; height: 23px; border-radius: 50%; background: rgba(56, 44, 33, .2); filter: blur(10px); }
-@keyframes shutter-flash { 0%, 34%, 38%, 100% { opacity: 0; transform: scale(.3); } 35% { opacity: .9; transform: scale(1.4); } 36% { opacity: .25; transform: scale(1.7); } }
-@keyframes lens-click { 0%, 33%, 37%, 100% { transform: scale(1); } 35% { transform: scale(.89); } }
-@keyframes strip-float { 0%, 100% { transform: rotate(9deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-8px); } }
-@keyframes camera-bob { 0%, 100% { transform: rotate(-11deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-5px); } }
+.camera-stage::before {
+  content: '';
+  position: absolute;
+  inset: 115% 5% -39%;
+  background: radial-gradient(ellipse, #4a301f44, transparent 70%);
+}
 @keyframes live-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(184,79,59,.35); } 50% { box-shadow: 0 0 0 5px rgba(184,79,59,0); } }
 .section-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 3vw, 3rem); font-weight: 700; letter-spacing: -.045em; }
 .step-card { min-height: 234px; padding: 24px; border: 1px solid #ded6c9; border-radius: 20px; background: #fcfaf5; transition: transform .2s, box-shadow .2s; }
@@ -411,16 +411,18 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 @media (max-width: 1023px) { .hero-art { min-height: 560px; } }
 @media (max-width: 640px) {
   .hero-art { min-height: 475px; border-radius: 24px; }
-  .hero-photostrip { width: 185px; right: 13%; top: 50px; padding: 9px 9px 14px; }
-  .hero-photo { height: 95px; }
-  .hero-camera { transform-origin: left bottom; scale: .72; left: 2%; bottom: 32px; }
+  .hero-photostrip { max-width: 182px; }
   .hero-art-note-top { top: 20px; left: 20px; }
   .hero-art-note-bottom { bottom: 18px; right: 18px; font-size: .59rem; }
-  .strip-signature { font-size: 14px; }
-  .portrait { scale: .79; transform-origin: bottom center; }
+}
+@container (max-width: 500px) {
+  .camera-stage { width: 69%; left: 41%; top: 32%; perspective: 207cqi; }
+  .hero-photostrip { width: clamp(138px, 42%, 180px); bottom: 13%; right: 10%; }
+  .strip-topline { font-size: 4cqi; }
+  .hero-art-note-bottom { letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-camera, .hero-photostrip, .camera-flash, .camera-lens, .dot-live { animation: none !important; }
+  .dot-live { animation: none !important; }
 }
 
 

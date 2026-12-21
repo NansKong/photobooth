@@ -1,5 +1,6 @@
 'use client';
 
+import VintageCamera from './VintageCamera';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Camera, Check, Film, Globe2, Heart, Users, X } from 'lucide-react';
@@ -89,18 +90,13 @@ export default function LandingPage() {
             <div className="hero-art-orbit hero-art-orbit-one" />
             <div className="hero-art-orbit hero-art-orbit-two" />
             <span className="hero-art-note hero-art-note-top">ONE ROOM · ANYWHERE</span>
+            <VintageCamera />
             <div className="hero-photostrip">
               <div className="strip-topline"><span>RETROBOOTH</span><span>● LIVE MOMENT</span></div>
               <div className="hero-photo hero-photo-one"><div className="portrait portrait-left"><i /><b /></div><div className="portrait portrait-right"><i /><b /></div></div>
               <div className="hero-photo hero-photo-two"><div className="portrait portrait-right portrait-shift"><i /><b /></div><div className="portrait portrait-left portrait-shift"><i /><b /></div></div>
               <div className="hero-photo hero-photo-three"><div className="portrait portrait-left portrait-close"><i /><b /></div><div className="portrait portrait-right portrait-close"><i /><b /></div></div>
               <div className="strip-signature">Made together, kept forever. <Heart size={16} fill="currentColor" /></div>
-            </div>
-            <div className="hero-camera" aria-hidden="true">
-              <div className="camera-flash" />
-              <div className="camera-top" />
-              <div className="camera-body"><div className="camera-viewfinder" /><div className="camera-lens"><span /></div><div className="camera-dot" /></div>
-              <div className="camera-shadow" />
             </div>
             <div className="hero-art-note hero-art-note-bottom"><span className="dot-live" /> TWO CAMERAS. ONE MEMORY.</div>
           </div>
@@ -147,4 +143,3 @@ export default function LandingPage() {
     </div>
   );
 }
-

@@ -1,0 +1,22 @@
+.turntable {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(-7deg) rotateX(-12deg) rotateY(-25deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turntable {
+    animation: camera-turn 24s linear infinite;
+  }
+
+  .turntable.paused {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes camera-turn {
+  to {
+    transform: rotateZ(-7deg) rotateX(-12deg) rotateY(335deg);
+  }
+}
