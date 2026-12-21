@@ -1398,35 +1398,46 @@
     display: none;
   }
   .rb-hero-wordmark-wrap {
-    padding-top: clamp(92px, 14svh, 130px);
+    align-items: flex-start;
+    padding-top: clamp(96px, 13.5svh, 128px);
+    padding-bottom: 0;
   }
   .rb-hero-wordmark {
-    font-size: clamp(3.3rem, 16vw, 5.6rem);
+    font-size: clamp(3.15rem, 15.6vw, 5.2rem);
   }
   .rb-hero-camera > div[aria-hidden] > div {
-    top: 40%;
-    width: min(84vw, 46vh, 480px);
+    top: 33%;
+    width: min(78vw, 38vh, 400px);
   }
   .rb-hero-camera > button {
-    bottom: 66px;
+    bottom: 68px;
     right: 16px;
   }
   .rb-hero-content {
     flex-direction: column;
     align-items: flex-start;
-    padding-top: clamp(300px, 50svh, 430px);
-    padding-bottom: 28px;
-    gap: 20px;
+    justify-content: flex-end;
+    padding-top: clamp(290px, 47svh, 400px);
+    padding-bottom: 24px;
+    gap: 14px;
+  }
+  .rb-hero-badge {
+    margin-bottom: 10px;
+  }
+  .rb-hero-subtitle {
+    font-size: clamp(1.9rem, 8.2vw, 2.55rem);
   }
   .rb-hero-right {
     align-items: flex-start;
     text-align: left;
     max-width: 100%;
+    gap: 14px;
   }
   .rb-hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
+    padding-right: 52px;
   }
   .rb-hero-bottom-inner {
     flex-direction: column;

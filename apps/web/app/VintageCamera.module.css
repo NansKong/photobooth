@@ -95,14 +95,14 @@
 
 @media (max-width: 768px) {
   .stage {
-    width: min(86vw, 48vh, 480px);
-    top: 44%;
+    width: min(78vw, 38vh, 400px);
+    top: 33%;
     perspective: 260vw;
   }
 
   .control {
     right: 16px;
-    bottom: 52px;
+    bottom: 68px;
   }
 }
 
