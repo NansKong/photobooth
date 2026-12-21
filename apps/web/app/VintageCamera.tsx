@@ -1,39 +1,39 @@
 import { Pause, Play } from 'lucide-react';
-import { useState } from 'react';
-import spin from './Spin.module.css';
+import { useEffect, useRef, useState } from 'react';
 import s from './VintageCamera.module.css';
 
-// Facets wrap the lens barrel and the two winding dials, including at profile.
-function Cylinder({ count }: { count: number }) {
-  return <>
-    {Array.from({ length: count }, (_, index) => (
-      <i key={index} className={s.facet} style={{
-        width: (100 * Math.tan(Math.PI / count) + .5) + '%',
-        transform: 'translate(-50%, -50%) rotateZ(' + index * 360 / count + 'deg) translateY(var(--radius)) rotateX(-90deg)',
-        filter: 'brightness(' + (1 - .42 * Math.cos(index * 2 * Math.PI / count - .5)) + ')',
-      }} />
-    ))}
-    <div className={s.cap} />
-  </>;
-}
+type Camera = ReturnType<typeof import('./rangefinder').mountCamera>;
 
 export default function VintageCamera() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const camera = useRef<Camera | null>(null);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    import('./rangefinder').then(({ mountCamera }) => {
+      if (!active || !canvas.current) return;
+      camera.current = mountCamera(canvas.current, false);
+      setReady(true);
+    }).catch(() => setReady(false));
+    return () => {
+      active = false;
+      camera.current?.dispose();
+      camera.current = null;
+    };
+  }, []);
+
   return <>
-    <div className={s.backdrop} aria-hidden="true"><div className={s.stage}>
-      <div className={spin.turntable + (paused ? ' ' + spin.paused : '')}>
-        <div className={s.front} />
-        <div className={s.lens}><Cylinder count={48} /></div>
-        <div className={s.back} />
-        <div className={s.left} /><div className={s.right} />
-        <div className={s.top} /><div className={s.base} />
-        <div className={s.dial}><Cylinder count={24} /></div>
-        <div className={s.shutter}><Cylinder count={20} /></div>
+    <div className={s.backdrop} aria-hidden="true">
+      <div className={s.stage}>
+        {!ready && <div className={s.still}>Retro <small>MADE IN HEARTS</small></div>}
+        <canvas ref={canvas} />
       </div>
-    </div></div>
-    <button type="button" className={s.control} aria-label={paused ? 'Play camera rotation' : 'Pause camera rotation'}
-      onClick={() => setPaused(value => !value)}>
+    </div>
+    {ready && <button type="button" className={s.control} aria-label={paused ? 'Play camera rotation' : 'Pause camera rotation'}
+      onClick={() => { camera.current?.pause(!paused); setPaused(!paused); }}>
       {paused ? <Play size={16} /> : <Pause size={16} />}
-    </button>
+    </button>}
   </>;
 }
