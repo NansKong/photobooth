@@ -20,23 +20,17 @@ function Cylinder({ count }: { count: number }) {
 export default function VintageCamera() {
   const [paused, setPaused] = useState(false);
   return <>
-    <div className="camera-stage" aria-hidden="true">
+    <div className={s.backdrop} aria-hidden="true"><div className={s.stage}>
       <div className={spin.turntable + (paused ? ' ' + spin.paused : '')}>
-        <div className={s.front}>
-          <strong>retrobooth.</strong><span className={s.finder} />
-          <span className={s.light} />
-        </div>
+        <div className={s.front} />
         <div className={s.lens}><Cylinder count={48} /></div>
-        <div className={s.back}>
-          <span className={s.finder} />
-          <div className={s.film}>COLOR<br /><b>400</b><br />36 EXP.</div>
-        </div>
+        <div className={s.back} />
         <div className={s.left} /><div className={s.right} />
         <div className={s.top} /><div className={s.base} />
-        <div className={s.dial}><Cylinder count={20} /></div>
+        <div className={s.dial}><Cylinder count={24} /></div>
         <div className={s.shutter}><Cylinder count={20} /></div>
       </div>
-    </div>
+    </div></div>
     <button type="button" className={s.control} aria-label={paused ? 'Play camera rotation' : 'Pause camera rotation'}
       onClick={() => setPaused(value => !value)}>
       {paused ? <Play size={16} /> : <Pause size={16} />}
