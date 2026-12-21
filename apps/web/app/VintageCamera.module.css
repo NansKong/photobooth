@@ -32,7 +32,6 @@
 .stage canvas {
   position: absolute;
   width: 126%;
-  will-change: transform;
   height: auto;
   aspect-ratio: 1;
   top: 50%;
