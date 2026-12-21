@@ -221,10 +221,10 @@ export const PhotoboothCanvas = forwardRef<PhotoboothCanvasHandle, PhotoboothCan
       className="relative w-full h-full flex items-center justify-center select-none overflow-hidden"
     >
       <div
-        className="relative max-w-full max-h-full rounded-2xl overflow-hidden p-1.5 sm:p-2.5 bg-[#FFFFFF] border-2 border-[#24231F] shadow-retro transition-all duration-300 cursor-grab active:cursor-grabbing"
+        className="camera-glass relative max-w-full max-h-full overflow-hidden cursor-grab active:cursor-grabbing"
         style={{
           aspectRatio: `${layoutConfig.aspectRatio}`,
-          width: 'min(100%, calc(62dvh * ' + layoutConfig.aspectRatio + '))',
+          width: 'min(100%, calc(72dvh * ' + layoutConfig.aspectRatio + '))',
           maxHeight: 'calc(100% - 8px)',
           touchAction: 'none',
         }}
@@ -241,7 +241,7 @@ export const PhotoboothCanvas = forwardRef<PhotoboothCanvasHandle, PhotoboothCan
 
         {/* Subtle interactive hint */}
         <div className="absolute top-2 sm:top-4 left-2 sm:left-4 pointer-events-none opacity-80 hover:opacity-100 transition-opacity">
-          <span className="text-[9px] sm:text-[10px] font-retro tracking-wide bg-[#F8F5EE] text-[#24231F] px-2 sm:px-3 py-0.5 sm:py-1 rounded-md border border-[#24231F] shadow-sm">
+          <span className="pose-hint">
             Drag to adjust pose
           </span>
         </div>

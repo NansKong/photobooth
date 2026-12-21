@@ -36,28 +36,28 @@ export function RoomChatPanel({
   }
 
   return (
-    <section aria-label="Room chat" className={`room-chat-shell flex min-h-0 flex-col overflow-hidden rounded-2xl border-2 border-[#24231F] bg-[#F8F5EE] text-[#24231F] shadow-retro-sm ${className}`}>
-      <div className="flex shrink-0 items-center justify-between gap-2 room-chat-header border-b border-[#24231F]/20 bg-[#EEE8DC] px-3 py-2.5">
+    <section aria-label="Room chat" className={`room-chat-shell flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#D8D9CC] bg-[#F8F6ED] text-[#20211D] ${className}`}>
+      <div className="flex shrink-0 items-center justify-between gap-2 room-chat-header border-b border-[#24231F]/20 bg-[#F8F6ED] px-3 py-2.5">
         <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-[#B84F3B]" />
+          <MessageCircle className="h-4 w-4 text-[#20211D]" />
           <div>
             <h3 className="font-retro text-sm font-bold">Room chat</h3>
-            <p className="font-mono text-[10px] text-[#24231F]/60">{context === 'camera' ? 'Plan your next pose together' : 'Talk stickers, frames & favorites'}</p>
+            <p className="text-xs text-[#24231F]/60">{context === 'camera' ? 'Plan your next pose together' : 'Talk stickers, frames & favorites'}</p>
           </div>
         </div>
         {onClose && <button type="button" onClick={onClose} aria-label="Close chat" className="rounded-lg p-1 hover:bg-white"><X className="h-4 w-4" /></button>}
       </div>
-      <div role="log" aria-live="polite" aria-relevant="additions" className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-3 font-mono text-xs">
+      <div role="log" aria-live="polite" aria-relevant="additions" className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-3 text-sm">
         {messages.length === 0 && (
-          <p className="rounded-xl border border-dashed border-[#24231F]/25 bg-white/60 p-3 leading-relaxed text-[#24231F]/65">
-            {context === 'camera' ? 'Say when you are ready, or suggest the next pose.' : 'Share ideas for stickers, filters, or the final strip.'}
+          <p className="rounded-xl bg-[#eaece1] p-3 leading-relaxed text-[#24231F]/65">
+            {!canChat ? 'Chat is unavailable while offline.' : context === 'camera' ? 'Say when you are ready, or suggest a pose.' : 'Share ideas for the final strip.'}
           </p>
         )}
         {messages.map((message) => {
           const mine = message.participantId === selfParticipantId;
           return (
             <div key={message.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[92%] rounded-xl px-2.5 py-2 ${mine ? 'bg-[#B84F3B] text-white' : 'border border-[#24231F]/15 bg-white'}`}>
+              <div className={`max-w-[92%] rounded-xl px-2.5 py-2 ${mine ? 'bg-[#20211D] text-white' : 'border border-[#24231F]/15 bg-white'}`}>
                 <div className={`mb-0.5 flex items-center gap-2 text-[10px] font-bold ${mine ? 'text-white/85' : 'text-[#24231F]/65'}`}>
                   <span className="truncate">{mine ? 'You' : message.name}</span>
                   <time dateTime={new Date(message.sentAt).toISOString()}>{new Date(message.sentAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
@@ -78,9 +78,9 @@ export function RoomChatPanel({
           maxLength={500}
           disabled={!canChat}
           placeholder={canChat ? 'Message the room...' : 'Connecting to room...'}
-          className="min-w-0 flex-1 rounded-xl border border-[#24231F]/30 bg-white px-2.5 py-2 font-mono text-xs outline-none focus:border-[#B84F3B] disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-xl border border-[#24231F]/30 bg-white px-2.5 py-2 text-sm outline-none focus:border-[#20211D] disabled:opacity-60"
         />
-        <button type="submit" disabled={!canChat || !draft.trim()} aria-label="Send message" className="rounded-xl border border-[#24231F] bg-[#B84F3B] px-2.5 text-white transition hover:bg-[#bd6754] disabled:cursor-not-allowed disabled:opacity-50"><Send className="h-4 w-4" /></button>
+        <button type="submit" disabled={!canChat || !draft.trim()} aria-label="Send message" className="rounded-xl border border-[#24231F] bg-[#20211D] px-2.5 text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"><Send className="h-4 w-4" /></button>
       </form>
     </section>
   );

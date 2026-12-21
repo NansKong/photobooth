@@ -31,7 +31,7 @@ import { WaitingRoom } from '@/components/photobooth/WaitingRoom';
 import { CameraPermissionModal } from '@/components/photobooth/CameraPermissionModal';
 import { QrModal } from '@/components/photobooth/QrModal';
 import { NetworkSettingsModal } from '@/components/photobooth/NetworkSettingsModal';
-import { Globe, MessageCircle } from 'lucide-react';
+import { Globe, MessageCircle, Plus, ChevronLeft, Users } from 'lucide-react';
 
 export default function RoomPage() {
   const params = useParams();
@@ -735,8 +735,8 @@ export default function RoomPage() {
   if (!room) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
-        <div className="w-12 h-12 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin mb-4" />
-        <p className="text-slate-300 font-display font-medium">Entering Photobooth Room #{roomId}...</p>
+        <div className="w-12 h-12 rounded-full border-4 border-[#20211D] border-t-transparent animate-spin mb-4" />
+        <p className="text-[#20211D] font-display font-medium">Entering Photobooth Room #{roomId}...</p>
       </div>
     );
   }
@@ -768,56 +768,25 @@ export default function RoomPage() {
 
   // Step 3: The Main Shared Photobooth View
   return (
-    <main className={`relative flex flex-col items-center justify-between w-full h-[100dvh] max-h-[100dvh] overflow-hidden retro-pattern booth-room ${
+    <main className={`relative flex flex-col items-center justify-between w-full h-[100dvh] max-h-[100dvh] overflow-hidden booth-room ${
       isFullscreen ? 'py-1 px-1 sm:px-2' : 'py-1.5 sm:py-3 px-1 sm:px-2'
     } select-none`}>
-      {/* Top Bar: Retro Status & Room Details */}
-      <header className={`w-full max-w-[1440px] booth-header px-2 sm:px-4 flex items-center justify-between z-30 pointer-events-auto shrink-0 transition-opacity ${
-        isFullscreen ? 'opacity-85 hover:opacity-100' : ''
-      }`}>
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
-          <button
-            onClick={() => setInWaitingRoom(true)}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] text-[11px] sm:text-xs font-retro text-[#24231F] shadow-retro-sm hover:bg-[#EEE8DC] transition"
-            title="Return to waiting lounge"
-          >
-            <span>Room #{room.id}</span>
+      <header className="booth-header">
+        <button className="room-return" onClick={() => setInWaitingRoom(true)} title="Return to waiting room">
+          <ChevronLeft size={17} /><span>Room</span> {room.id}
+        </button>
+        <span className="room-presence"><Users size={16} />{room.participants.length}</span>
+        {isSynchronized && <span className="sync-label">Shutter synced</span>}
+        <div className="room-actions">
+          <button type="button" onClick={() => setIsChatOpen(open => !open)}
+            className="mobile-chat" aria-label="Toggle room chat" aria-expanded={isChatOpen}>
+            <MessageCircle size={18} />
           </button>
-
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-retro text-[#24231F] bg-[#F8F5EE] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border-2 border-[#24231F] shadow-retro-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse border border-[#24231F]" />
-            <span>{room.participants.length} <span className="hidden sm:inline">posing</span></span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {isSynchronized && (
-            <span className="hidden md:inline-flex items-center text-[11px] text-[#24231F] font-mono px-3 py-1 rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] shadow-retro-sm">
-              Synced Shutter
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={() => setIsChatOpen((open) => !open)}
-            className="lg:hidden flex items-center gap-1 rounded-xl border-2 border-[#24231F] bg-[#F8F5EE] p-1.5 text-[#24231F] shadow-retro-sm"
-            aria-label="Toggle room chat"
-            aria-expanded={isChatOpen}
-          >
-            <MessageCircle className="h-4 w-4 text-[#B84F3B]" />
+          <button onClick={() => setIsNetworkModalOpen(true)} title="Network settings">
+            <Globe size={18} /><span>Network</span>
           </button>
-          <button
-            onClick={() => setIsNetworkModalOpen(true)}
-            className="p-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-retro rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] text-[#24231F] shadow-retro-sm hover:bg-[#EEE8DC] transition shrink-0 flex items-center gap-1"
-            title="Configure TURN Relay & Cross-Network Settings"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#54756B]" />
-            <span className="hidden md:inline">Relay Setup</span>
-          </button>
-          <button
-            onClick={() => setIsQrOpen(true)}
-            className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-retro rounded-xl retro-btn-terracotta transition shrink-0"
-          >
-            + Invite <span className="hidden sm:inline">Friends</span>
+          <button className="invite-action" onClick={() => setIsQrOpen(true)}>
+            <Plus size={16} /> Invite
           </button>
         </div>
       </header>
@@ -826,7 +795,7 @@ export default function RoomPage() {
       <div className={`booth-canvas-frame relative flex-1 w-full max-w-[1440px] px-1 sm:px-4 flex items-center justify-center gap-3 min-h-0 z-10 overflow-hidden ${
         isFullscreen ? 'my-0.5' : 'my-1'
       }`}>
-        <div className="min-w-0 flex-1 h-full flex items-center justify-center">
+        <div className="camera-view min-w-0 flex-1 h-full flex items-center justify-center">
         <PhotoboothCanvas
           ref={canvasRef}
           room={room}
@@ -843,7 +812,7 @@ export default function RoomPage() {
           onSendMessage={sendChatMessage}
           canChat={isConnected && !isStandalone}
           context="camera"
-          className="hidden lg:flex w-[280px] xl:w-[310px] shrink-0 h-[min(550px,85%)]"
+          className="hidden lg:flex w-[280px] xl:w-[310px] shrink-0 h-full"
         />
       </div>
       {isChatOpen && (

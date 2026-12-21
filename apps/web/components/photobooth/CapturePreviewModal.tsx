@@ -1,5 +1,6 @@
 'use client';
 
+import './editor.css';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import {
@@ -8,7 +9,6 @@ import {
   RotateCcw,
   Share2,
   Check,
-  Sparkles,
   Film,
   Video,
   Image as ImageIcon,
@@ -24,7 +24,6 @@ import {
   Hand,
   Move,
   RefreshCw,
-  Heart,
   X,
   ChevronDown,
   Camera,
@@ -118,7 +117,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
   }, [capturedFrames]);
 
   // Sidebar Sub-Tabs
-  const [customSidebarTab, setCustomSidebarTab] = useState<'theme' | 'stickers' | 'freeform'>('theme');
+  const [customSidebarTab, setCustomSidebarTab] = useState<'theme' | 'layout' | 'filters' | 'stickers' | 'freeform'>('theme');
   const [selectedStickerCategory, setSelectedStickerCategory] = useState<string>('cats');
 
   // Photostrip Customization State
@@ -127,7 +126,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
     capturedFrames.length === 3 ? 'strip-1x3' : 'strip-1x4'
   );
   const [filter, setFilter] = useState<PhotoFilterId>('none');
-  const [title, setTitle] = useState('Theather Show');
+  const [title, setTitle] = useState('Theater Show');
   const [subtitle, setSubtitle] = useState('SAVE THE BEST MOMENT ★ SAVE THE BEST MOMENT');
   const [dateStr, setDateStr] = useState(`Sunday, 29 March • 20.00`);
   const [customFrameImg, setCustomFrameImg] = useState<HTMLImageElement | null>(null);
@@ -792,28 +791,19 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
       } finally {
         setIsExporting(false);
       }
-    } else if (gifBlob) {
-      const success = await copyImageToClipboard(gifBlob);
-      if (success) {
-        setHasCopied(true);
-        setTimeout(() => setHasCopied(false), 2000);
-      }
     }
   };
 
+  const mediaBlob = activeTab === 'video' ? videoBlob : gifBlob;
+  const exportPending = isExporting || (activeTab !== 'strip' && !mediaBlob);
   const handleShare = async () => {
-    if (activeTab === 'strip') {
-      setIsExporting(true);
-      try {
-        const blob = await generateExportBlob();
-        if (blob) {
-          await shareImageBlob(blob, `Virtual Photobooth — Room ${roomId}`);
-        }
-      } finally {
-        setIsExporting(false);
-      }
-    } else if (gifBlob) {
-      await shareImageBlob(gifBlob, `Virtual Photobooth — Room ${roomId}`);
+    if (exportPending) return;
+    setIsExporting(true);
+    try {
+      const blob = activeTab === 'strip' ? await generateExportBlob() : mediaBlob;
+      if (blob) await shareImageBlob(blob, 'Retrobooth - Room ' + roomId);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -834,8 +824,8 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
     renderH = Math.max(100, Math.round(stripNaturalSize.height * scale));
   } else {
     // Scroll mode: zoomed in for comfortable pose-by-pose editing
-    // Ensure targetW does NOT exceed availW on small mobile screens to avoid horizontal clipping
-    const targetW = Math.min(availW, Math.max(160, Math.min(Math.round(availW * 0.94), 580)));
+    const baseWidth = Math.min(availW * .94, 580);
+    const targetW = Math.round(baseWidth * scrollZoom / 1.6);
     renderW = targetW;
     renderH = Math.round(targetW / stripAspect);
   }
@@ -845,43 +835,31 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
   const selectedSticker = stickers.find((item) => item.id === selectedStickerId);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-1 sm:p-4 bg-[#24231F]/85 backdrop-blur-sm animate-fadeIn overflow-y-auto select-none">
-      <div className="studio-shell relative w-full max-w-[1440px] bg-[#F8F5EE] border-2 sm:border-3 border-[#24231F] rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 shadow-retro flex flex-col my-auto max-h-[100dvh] sm:max-h-[98dvh] overflow-y-auto text-[#24231F]">
-        {/* Header Bar */}
-        <div className="flex items-center justify-between pb-2 sm:pb-3 border-b-2 border-[#24231F]/15 shrink-0">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B84F3B] border-2 border-[#24231F] flex items-center justify-center text-white shadow-retro-sm shrink-0">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-            <div>
-              <h2 className="font-serif font-bold text-lg sm:text-2xl text-[#24231F] flex items-center gap-1.5 sm:gap-2">
-                The photo studio
-                <span className="hidden sm:inline text-[10px] sm:text-xs font-normal text-[#24231F]/70 font-mono">
-                  {capturedFrames.length} {capturedFrames.length === 1 ? 'pose' : 'poses'}
-                </span>
-              </h2>
-              <p className="text-[11px] sm:text-xs text-[#24231F]/70 font-mono hidden sm:block">
-                Add cute stickers (cats, bows, charms), drag photos, or export looping GIFs & videos
-              </p>
-            </div>
+    <div className="booth-editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div className="studio-shell">
+        <div className="edit-header">
+          <div className="edit-brand">
+            <Camera size={22} />
+            <h2 id="editor-title">Photo studio</h2>
+            <span>{capturedFrames.length} {capturedFrames.length === 1 ? 'pose' : 'poses'}</span>
           </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="edit-tools">
             <button type="button" onClick={() => setIsChatOpen(true)} className="lg:hidden flex items-center gap-1 rounded-xl border-2 border-[#24231F] bg-white px-2.5 py-1.5 font-mono text-xs font-bold" aria-label="Open room chat">
-              <MessageCircle className="h-4 w-4 text-[#B84F3B]" />
+              <MessageCircle className="h-4 w-4 text-current" />
               <span className="hidden sm:inline">Chat</span>
             </button>
             {/* Quick Retake Dropdown Menu */}
             <div className="relative">
               <button
                 type="button"
+                aria-expanded={isRetakeDropdownOpen}
                 onClick={() => setIsRetakeDropdownOpen((prev) => !prev)}
-                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono font-bold text-[#24231F] bg-white hover:bg-[#F8F5EE] border-2 border-[#24231F] rounded-xl shadow-retro-sm transition active:translate-y-0.5"
+                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono font-bold text-[#20211D] bg-white hover:bg-[#F8F6ED] border-2 border-[#24231F] rounded-xl shadow-retro-sm transition active:translate-y-0.5"
                 title="Retake a specific photo or all photos"
               >
-                <RotateCcw className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#B84F3B]" />
+                <RotateCcw className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-current" />
                 <span>Retake</span>
-                <ChevronDown className={`w-3 h-3 text-[#24231F]/60 transition-transform ${isRetakeDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3 h-3 text-[#20211D]/60 transition-transform ${isRetakeDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isRetakeDropdownOpen && (
@@ -890,11 +868,11 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     className="fixed inset-0 z-40"
                     onClick={() => setIsRetakeDropdownOpen(false)}
                   />
-                  <div className="absolute right-0 top-full mt-1.5 w-52 bg-[#F8F5EE] border-2 border-[#24231F] rounded-2xl shadow-retro py-1.5 z-50 animate-fadeIn">
-                    <div className="px-3 py-1 text-[10px] font-mono font-bold text-[#24231F]/60 uppercase tracking-wider border-b border-[#24231F]/10">
-                      Retake Single Photo
+                  <div className="absolute right-0 top-full mt-1.5 w-52 bg-[#F8F6ED] border-2 border-[#24231F] rounded-2xl shadow-retro py-1.5 z-50 animate-fadeIn">
+                    <div className="px-3 py-1 text-[10px] font-mono font-bold text-[#20211D]/60 uppercase tracking-wider border-b border-[#24231F]/10">
+                      Retake photos
                     </div>
-                    {capturedFrames.map((_, i) => (
+                    {onRetakeSingle && capturedFrames.map((_, i) => (
                       <button
                         key={i}
                         type="button"
@@ -902,13 +880,13 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                           setIsRetakeDropdownOpen(false);
                           onRetakeSingle?.(i);
                         }}
-                        className="w-full px-3 py-1.5 text-left text-xs font-mono font-bold text-[#24231F] hover:bg-[#B84F3B] hover:text-white flex items-center justify-between transition"
+                        className="w-full px-3 py-1.5 text-left text-xs font-mono font-bold text-[#20211D] hover:bg-[#20211D] hover:text-white flex items-center justify-between transition"
                       >
                         <span className="flex items-center gap-1.5">
-                          <RotateCcw className="w-3 h-3" />
-                          Pose #{i + 1}
+                          {thumbUrls[i] && <img src={thumbUrls[i]} alt="" className="w-12 h-9 rounded-md object-cover" />}
+                          Pose {i + 1}
                         </span>
-                        <span className="text-[10px] opacity-75 font-normal">only shot #{i + 1}</span>
+                        <RotateCcw size={14} />
                       </button>
                     ))}
                     <div className="border-t border-[#24231F]/10 my-1" />
@@ -918,7 +896,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                         setIsRetakeDropdownOpen(false);
                         onRetake();
                       }}
-                      className="w-full px-3 py-1.5 text-left text-xs font-mono font-bold text-[#B84F3B] hover:bg-[#B84F3B] hover:text-white flex items-center gap-1.5 transition"
+                      className="w-full px-3 py-1.5 text-left text-xs font-mono font-bold text-current hover:bg-[#20211D] hover:text-white flex items-center gap-1.5 transition"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>Retake All Photos</span>
@@ -930,104 +908,21 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
           </div>
         </div>
 
-        {/* Master Studio Navigation Tabs */}
-        <div className="flex items-center gap-1.5 sm:gap-2 py-2 sm:py-3 border-b-2 border-[#24231F]/15 shrink-0 overflow-x-auto no-scrollbar">
-          <button
-            onClick={() => setActiveTab('strip')}
-            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-retro font-bold uppercase tracking-wider border-2 transition shrink-0 ${
-              activeTab === 'strip'
-                ? 'bg-[#B84F3B] text-white border-[#24231F] shadow-retro-sm'
-                : 'bg-white/80 text-[#24231F] border-[#24231F]/40 hover:border-[#24231F] hover:bg-white'
-            }`}
-          >
-            <ImageIcon className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-            <span className="hidden sm:inline">Photostrip & Scrapbook</span>
-            <span className="sm:hidden">Photostrip</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('gif')}
-            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-retro font-bold uppercase tracking-wider border-2 transition shrink-0 ${
-              activeTab === 'gif'
-                ? 'bg-[#B84F3B] text-white border-[#24231F] shadow-retro-sm'
-                : 'bg-white/80 text-[#24231F] border-[#24231F]/40 hover:border-[#24231F] hover:bg-white'
-            }`}
-          >
-            <Film className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#54756B]" />
-            <span className="hidden sm:inline">Looping GIF</span>
-            <span className="sm:hidden">GIF</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('video')}
-            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-retro font-bold uppercase tracking-wider border-2 transition shrink-0 ${
-              activeTab === 'video'
-                ? 'bg-[#B84F3B] text-white border-[#24231F] shadow-retro-sm'
-                : 'bg-white/80 text-[#24231F] border-[#24231F]/40 hover:border-[#24231F] hover:bg-white'
-            }`}
-          >
-            <Video className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#BA985D]" />
-            <span className="hidden sm:inline">Photobooth Video</span>
-            <span className="sm:hidden">Video</span>
-          </button>
-        </div>
-
-        {/* Individual Poses Retake Strip Bar (hidden on mobile to free up space for the full photostrip) */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/75 border-2 border-[#24231F]/20 rounded-2xl shrink-0 overflow-x-auto my-1 shadow-inner">
-          <span className="text-[11px] font-mono font-bold text-[#24231F]/75 uppercase tracking-wider whitespace-nowrap flex items-center gap-1">
-            <Camera className="w-3.5 h-3.5 text-[#B84F3B]" />
-            Poses:
-          </span>
-          <div className="flex items-center gap-2 overflow-x-auto py-0.5">
-            {capturedFrames.map((_, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 bg-white rounded-xl border border-[#24231F]/25 hover:border-[#B84F3B] transition shadow-xs shrink-0"
-              >
-                {thumbUrls[idx] && (
-                  <img
-                    src={thumbUrls[idx]}
-                    alt={`Pose ${idx + 1}`}
-                    className="w-8 h-10 object-cover rounded-md border border-[#24231F]/20 shrink-0 shadow-xs"
-                  />
-                )}
-                <div className="flex flex-col">
-                  <span className="text-[11px] font-mono font-bold text-[#24231F] leading-tight">
-                    Pose #{idx + 1}
-                  </span>
-                  {onRetakeSingle && (
-                    <button
-                      type="button"
-                      onClick={() => onRetakeSingle(idx)}
-                      className="flex items-center gap-1 text-[10px] font-mono font-bold text-[#B84F3B] hover:text-[#b85b46] transition mt-0.5 underline decoration-dotted"
-                      title={`Retake only Pose #${idx + 1} (keeps all other photos)`}
-                    >
-                      <RotateCcw className="w-2.5 h-2.5" />
-                      Retake
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="ml-auto pl-2 shrink-0 border-l border-[#24231F]/15">
-            <button
-              type="button"
-              onClick={onRetake}
-              className="flex items-center gap-1 text-[10px] font-mono font-bold text-[#24231F]/60 hover:text-[#B84F3B] px-2 py-1 rounded-lg hover:bg-black/5 transition"
-              title="Discard all and retake entire series"
-            >
-              <RefreshCw className="w-3 h-3" />
-              Retake All
+        <div className="edit-formats" role="group" aria-label="Output format">
+          {([
+            ['strip', 'Photo strip', ImageIcon],
+            ['gif', 'GIF', Film],
+            ['video', 'Video', Video],
+          ] as const).map(([id, name, Icon]) => (
+            <button type="button" key={id} aria-pressed={activeTab === id} onClick={() => setActiveTab(id)}>
+              <Icon size={16} />{name}
             </button>
-          </div>
+          ))}
         </div>
 
-        {/* Main Content Workspace */}
-        <div className="flex flex-col lg:flex-row gap-2 sm:gap-4 flex-1 lg:min-h-0 lg:overflow-hidden my-1 sm:my-2">
-          {/* Left: Interactive Preview & Canvas */}
+        <div className="edit-workspace">
           <div
-            className="w-full flex-1 min-w-0 flex flex-col bg-[#24231F] rounded-2xl border-2 border-[#24231F] h-[44dvh] sm:h-[50dvh] lg:h-[48vh] lg:max-h-[560px] min-h-[280px] sm:min-h-[340px] overflow-hidden relative shadow-inner select-none transition-all duration-300 shrink-0"
+            className="edit-stage"
             onClick={() => {
               setSelectedStickerId(null);
               setSelectedCardId(null);
@@ -1035,28 +930,26 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
           >
             {/* Top Studio Canvas Controls Header */}
             <div className="px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between border-b border-white/10 bg-black/30 shrink-0 z-30 gap-1.5">
-              {/* Left: Inspect Full Screen Button */}
+              {/* Left: Full screen Button */}
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsExpandedPreview(true);
                 }}
-                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#F8F5EE]/95 hover:bg-white text-[#24231F] border-2 border-[#24231F] text-[10px] sm:text-xs font-mono font-bold shadow-retro-sm transition active:scale-95 shrink-0"
-                title="Inspect photo in high-resolution full screen"
+                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#F8F6ED]/95 hover:bg-white text-[#20211D] border-2 border-[#24231F] text-[10px] sm:text-xs font-mono font-bold shadow-retro-sm transition active:scale-95 shrink-0"
+                aria-label="Full screen" title="Inspect photo in high-resolution full screen"
               >
-                <Maximize2 className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#54756B]" />
-                <span className="hidden xs:inline sm:hidden">Inspect</span>
-                <span className="hidden sm:inline">Inspect Full Screen</span>
-                <span className="xs:hidden">View</span>
+                <Maximize2 className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-current" />
+                <span className="hidden sm:inline">Full screen</span>
               </button>
 
               {/* Right: Studio Strip Canvas Controls */}
               {activeTab === 'strip' ? (
                 <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                   {isRenderingStrip && (
-                    <div className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-[#F8F5EE] border border-[#24231F] text-[9px] sm:text-[10px] text-[#24231F] font-mono shadow-xs animate-pulse">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B84F3B] animate-ping" />
+                    <div className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-[#F8F6ED] border border-[#24231F] text-[9px] sm:text-[10px] text-[#20211D] font-mono shadow-xs animate-pulse">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#20211D] animate-ping" />
                       <span className="hidden xs:inline">Rendering</span>
                     </div>
                   )}
@@ -1071,7 +964,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       }}
                       className={`flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
                         stripViewMode === 'fit'
-                          ? 'bg-[#B84F3B] text-white shadow-xs'
+                          ? 'bg-[#E3F58C] text-[#20211D] shadow-xs'
                           : 'text-white/60 hover:text-white hover:bg-white/10'
                       }`}
                       title="Fit entire photostrip in view (all poses visible at once)"
@@ -1088,12 +981,12 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       }}
                       className={`flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
                         stripViewMode === 'scroll'
-                          ? 'bg-[#B84F3B] text-white shadow-xs'
+                          ? 'bg-[#E3F58C] text-[#20211D] shadow-xs'
                           : 'text-white/60 hover:text-white hover:bg-white/10'
                       }`}
                       title="Zoom in and scroll poses to decorate up-close"
                     >
-                      <ZoomIn className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-[#BA985D]" />
+                      <ZoomIn className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-current" />
                       <span>Scroll</span>
                     </button>
                   </div>
@@ -1140,16 +1033,16 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                 ref={previewContainerRef}
                 className={`relative flex-1 w-full min-h-0 min-w-0 select-none ${
                   stripViewMode === 'scroll'
-                    ? 'overflow-y-auto overflow-x-hidden flex justify-center py-4 px-2 sm:px-6 scrollbar-thin scrollbar-thumb-[#B84F3B] scrollbar-track-black/30'
+                    ? 'overflow-auto flex py-4 px-2 scrollbar-thin scrollbar-thumb-[#B84F3B] scrollbar-track-black/30'
                     : 'overflow-hidden flex items-center justify-center p-2 sm:p-3'
                 }`}
                 style={{
-                  touchAction: stripViewMode === 'scroll' ? 'pan-y' : 'none',
+                  touchAction: stripViewMode === 'scroll' ? 'pan-x pan-y' : 'none',
                 }}
               >
                 {stripUrl ? (
                   <div
-                    className="relative select-none shrink-0 transition-[width,height] duration-150 ease-out"
+                    className="relative mx-auto select-none shrink-0 transition-[width,height] duration-150 ease-out"
                     style={{
                       width: `${renderW}px`,
                       height: `${renderH}px`,
@@ -1215,7 +1108,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                                     e.stopPropagation();
                                     onRetakeSingle(card.frameIndex);
                                   }}
-                                  className="absolute -top-6 -right-2 flex items-center gap-1 bg-[#F8F5EE] border border-[#24231F] rounded-full px-2 py-0.5 text-[9px] font-mono font-bold text-[#B84F3B] shadow-sm z-40 pointer-events-auto hover:bg-white transition"
+                                  className="absolute -top-6 -right-2 flex items-center gap-1 bg-[#F8F6ED] border border-[#24231F] rounded-full px-2 py-0.5 text-[9px] font-mono font-bold text-current shadow-sm z-40 pointer-events-auto hover:bg-white transition"
                                   title={`Retake Pose #${card.frameIndex + 1}`}
                                 >
                                   <RotateCcw className="w-2.5 h-2.5" />
@@ -1287,7 +1180,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   </div>
                 ) : (
                   <div className="flex flex-col items-center text-white/70">
-                    <div className="w-8 h-8 rounded-full border-2 border-[#B84F3B] border-t-transparent animate-spin mb-2" />
+                    <div className="w-8 h-8 rounded-full border-2 border-[#E3F58C] border-t-transparent animate-spin mb-2" />
                     <p className="text-xs font-mono">Composing photostrip...</p>
                   </div>
                 )}
@@ -1297,7 +1190,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             {activeTab === 'strip' && stripUrl && (
               selectedSticker && (
                         <div
-                          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-xl border border-[#24231F] bg-[#F8F5EE] px-2 py-1 shadow-retro-sm"
+                          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-xl border border-[#24231F] bg-[#F8F6ED] px-2 py-1 shadow-retro-sm"
                           onClick={(e) => e.stopPropagation()}
                           onPointerDown={(e) => e.stopPropagation()}
                           aria-label="Selected sticker controls"
@@ -1316,7 +1209,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
               <div className="flex flex-col items-center justify-center flex-1 w-full min-h-0 overflow-hidden p-2 sm:p-4">
                 {isGeneratingGif ? (
                   <div className="flex flex-col items-center text-white/90">
-                    <div className="w-10 h-10 rounded-full border-3 border-[#B84F3B] border-t-transparent animate-spin mb-3" />
+                    <div className="w-10 h-10 rounded-full border-3 border-[#E3F58C] border-t-transparent animate-spin mb-3" />
                     <p className="text-xs font-bold font-retro tracking-wide">Encoding Looping GIF...</p>
                     <p className="text-[11px] text-white/70 font-mono mt-1">Stitching poses into animated loop</p>
                   </div>
@@ -1338,9 +1231,9 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={generateGif}
-                      className="mt-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F5EE] text-[#24231F] border-2 border-[#24231F] text-xs font-mono font-bold shadow-retro-sm hover:bg-white transition"
+                      className="mt-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F6ED] text-[#20211D] border-2 border-[#24231F] text-xs font-mono font-bold shadow-retro-sm hover:bg-white transition"
                     >
-                      <RefreshCw className="w-3 h-3 text-[#B84F3B]" />
+                      <RefreshCw className="w-3 h-3 text-current" />
                       Update GIF with New Stickers
                     </button>
                   </div>
@@ -1391,9 +1284,9 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={generateVideo}
-                      className="mt-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F5EE] text-[#24231F] border-2 border-[#24231F] text-xs font-mono font-bold shadow-retro-sm hover:bg-white transition"
+                      className="mt-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F6ED] text-[#20211D] border-2 border-[#24231F] text-xs font-mono font-bold shadow-retro-sm hover:bg-white transition"
                     >
-                      <RefreshCw className="w-3 h-3 text-[#54756B]" />
+                      <RefreshCw className="w-3 h-3 text-current" />
                       Update Video with New Stickers
                     </button>
                   </div>
@@ -1411,97 +1304,69 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
           </div>
 
           {/* Right Customization Drawer */}
-          <div className="studio-sidebar w-full lg:w-[340px] lg:shrink-0 flex flex-col gap-2 sm:gap-3 bg-white/70 rounded-2xl border-2 border-[#24231F] p-2.5 sm:p-3 shadow-retro-sm lg:overflow-hidden lg:max-h-[48vh] shrink-0">
-            {/* Sub-tabs for sidebar */}
-            <div className="flex items-center gap-1 p-1 bg-[#EEE8DC] rounded-xl border border-[#24231F]/20 shrink-0">
-              <button
-                type="button"
-                onClick={() => setCustomSidebarTab('theme')}
-                className={`flex-1 py-1 px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center gap-1.5 ${
-                  customSidebarTab === 'theme'
-                    ? 'bg-[#F8F5EE] text-[#24231F] shadow-sm border border-[#24231F]'
-                    : 'text-[#24231F]/70 hover:text-[#24231F]'
-                }`}
-              >
-                <Palette className="w-3.5 h-3.5 text-[#B84F3B]" />
-                <span>Theme</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCustomSidebarTab('stickers')}
-                className={`flex-1 py-1 px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center gap-1.5 ${
-                  customSidebarTab === 'stickers'
-                    ? 'bg-[#F8F5EE] text-[#24231F] shadow-sm border border-[#24231F]'
-                    : 'text-[#24231F]/70 hover:text-[#24231F]'
-                }`}
-              >
-                <Smile className="w-3.5 h-3.5 text-[#54756B]" />
-                <span>Stickers ({stickers.length})</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCustomSidebarTab('freeform');
-                  setLayout('scrapbook-freeform');
-                }}
-                className={`flex-1 py-1 px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center gap-1.5 ${
-                  customSidebarTab === 'freeform'
-                    ? 'bg-[#F8F5EE] text-[#24231F] shadow-sm border border-[#24231F]'
-                    : 'text-[#24231F]/70 hover:text-[#24231F]'
-                }`}
-              >
-                <Hand className="w-3.5 h-3.5 text-[#BA985D]" />
-                <span>Scrapbook</span>
-              </button>
+          <div className="studio-sidebar">
+            <div className="edit-tabs" role="group" aria-label="Editing tools">
+              {([
+                ['theme', 'Frames', Palette],
+                ['layout', 'Layout', Layers],
+                ['filters', 'Filters', Wand2],
+                ['stickers', 'Stickers', Smile],
+                ['freeform', 'Collage', Hand],
+              ] as const).map(([id, name, Icon]) => (
+                <button type="button" key={id} aria-pressed={customSidebarTab === id}
+                  onClick={() => {
+                    setCustomSidebarTab(id);
+                    if (id === 'freeform') setLayout('scrapbook-freeform');
+                  }}>
+                  <Icon size={18} />{name}
+                </button>
+              ))}
             </div>
-
-            {/* Drawer Content */}
-            <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3">
+            <div key={customSidebarTab} className="edit-drawer">
               {/* TAB 1: THEMES & LAYOUTS */}
               {customSidebarTab === 'theme' && (
                 <>
                   {/* Aesthetic Themes */}
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#24231F] uppercase tracking-wider font-mono mb-1.5">
-                      <Palette className="w-3.5 h-3.5 text-[#B84F3B]" />
-                      <span>Aesthetic Frame Theme</span>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#20211D] uppercase tracking-wider font-mono mb-1.5">
+                      <Palette className="w-3.5 h-3.5 text-current" />
+                      <span>Frame style</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[
-                        { id: 'vintage-ticket', label: '🎟️ Cinema Ticket', desc: 'Perforated 1950s' },
-                        { id: 'cute-scrapbook', label: '🎀 Cute Coquette', desc: 'Polaroid & Bows' },
-                        { id: 'y2k-zine', label: '📰 Y2K Newsprint', desc: 'The 1975 Headline' },
-                        { id: 'snapobox-baroque', label: '🖼️ SNAPOBOX', desc: 'Baroque & Mirrors' },
-                        { id: 'boothy-call', label: '🔴 Boothy Call', desc: 'Polka Dots & Circles' },
-                        { id: 'retro-patterns', label: '🏁 Tartan Plaid', desc: '90s Punk & Leopard' },
-                        { id: 'classic-film', label: '🎞️ Analog 35mm', desc: 'Kodak Filmstrip' },
-                        { id: 'camera-party', label: '📷 Camera Party', desc: 'Red ribbon & instant camera' },
-                        { id: 'jazz-red', label: '🎸 Jazz Red', desc: 'Music & burgundy' },
-                        { id: 'record-zine', label: '💿 Record Zine', desc: 'Black & white music print' },
-                        { id: 'love-collage', label: '💐 Love Collage', desc: 'Flowers & keepsakes' },
-                        { id: 'love-letter', label: '💌 Love Letter', desc: 'Paper & handwritten hearts' },
-                        { id: 'memory-board', label: '🧸 Memory Board', desc: 'Linen, tickets & hearts' },
+                        { id: 'vintage-ticket', label: 'Cinema Ticket', desc: 'Perforated 1950s' },
+                        { id: 'cute-scrapbook', label: 'Cute Coquette', desc: 'Polaroid & Bows' },
+                        { id: 'y2k-zine', label: 'Y2K Newsprint', desc: 'The 1975 Headline' },
+                        { id: 'snapobox-baroque', label: 'SNAPOBOX', desc: 'Baroque & Mirrors' },
+                        { id: 'boothy-call', label: 'Boothy Call', desc: 'Polka Dots & Circles' },
+                        { id: 'retro-patterns', label: 'Tartan Plaid', desc: '90s Punk & Leopard' },
+                        { id: 'classic-film', label: 'Analog 35mm', desc: 'Kodak Filmstrip' },
+                        { id: 'camera-party', label: 'Camera Party', desc: 'Red ribbon & instant camera' },
+                        { id: 'jazz-red', label: 'Jazz Red', desc: 'Music & burgundy' },
+                        { id: 'record-zine', label: 'Record Zine', desc: 'Black & white music print' },
+                        { id: 'love-collage', label: 'Love Collage', desc: 'Flowers & keepsakes' },
+                        { id: 'love-letter', label: 'Love Letter', desc: 'Paper & handwritten hearts' },
+                        { id: 'memory-board', label: 'Memory Board', desc: 'Linen, tickets & hearts' },
                       ].map((t) => (
                         <button
                           key={t.id}
+                          aria-pressed={theme === t.id}
                           type="button"
                           onClick={() => {
                             setTheme(t.id as PhotostripThemeId);
-                            if (t.id === 'vintage-ticket') setTitle('Theather Show');
+                            if (t.id === 'vintage-ticket') setTitle('Theater Show');
                             else if (t.id === 'y2k-zine') setTitle('ABOUT YOU');
                             else if (t.id === 'snapobox-baroque') setTitle('SNAPOBOX');
                             else if (t.id === 'boothy-call') setTitle('Boothy Call');
                           }}
                           className={`px-2.5 py-1.5 rounded-xl text-left border-2 transition shadow-retro-sm ${
                             theme === t.id
-                              ? 'bg-[#B84F3B] text-white border-[#24231F]'
-                              : 'bg-white/80 border-[#24231F]/30 text-[#24231F] hover:border-[#24231F] hover:bg-white'
+                              ? 'bg-[#20211D] text-white border-[#24231F]'
+                              : 'bg-white/80 border-[#24231F]/30 text-[#20211D] hover:border-[#24231F] hover:bg-white'
                           }`}
                         >
                           <p className="text-xs font-bold font-retro">{t.label}</p>
-                          <p className={`text-[10px] font-mono ${theme === t.id ? 'text-white/80' : 'text-[#24231F]/60'}`}>
+                          <p className={`text-[10px] font-mono ${theme === t.id ? 'text-white/80' : 'text-[#20211D]/60'}`}>
                             {t.desc}
                           </p>
                         </button>
@@ -1510,18 +1375,18 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       {/* Custom Upload Button */}
                       <button
                         type="button"
-                        onClick={() => fileInputRef.current?.click()}
+                        aria-pressed={theme === 'custom-upload'} onClick={() => fileInputRef.current?.click()}
                         className={`px-2.5 py-1.5 rounded-xl text-left border-2 transition shadow-retro-sm ${
                           theme === 'custom-upload'
-                            ? 'bg-[#B84F3B] text-white border-[#24231F]'
-                            : 'bg-white/80 border-[#24231F]/30 text-[#24231F] hover:border-[#24231F] hover:bg-white'
+                            ? 'bg-[#20211D] text-white border-[#24231F]'
+                            : 'bg-white/80 border-[#24231F]/30 text-[#20211D] hover:border-[#24231F] hover:bg-white'
                         }`}
                       >
                         <p className="text-xs font-bold font-retro flex items-center gap-1">
-                          <Upload className="w-3 h-3 text-[#B84F3B]" />
-                          Upload PNG
+                          <Upload className="w-3 h-3 text-current" />
+                          Upload image
                         </p>
-                        <p className={`text-[10px] font-mono ${theme === 'custom-upload' ? 'text-white/80' : 'text-[#24231F]/60'}`}>
+                        <p className={`text-[10px] font-mono ${theme === 'custom-upload' ? 'text-white/80' : 'text-[#20211D]/60'}`}>
                           Custom Frame
                         </p>
                       </button>
@@ -1535,11 +1400,43 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Layout Options */}
+                  {/* Custom Text Inputs */}
+                  <div className="space-y-2">
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#20211D] uppercase tracking-wider font-mono mb-1">
+                        Strip title
+                      </label>
+                      <input
+                        type="text"
+                        aria-label="Strip title"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        maxLength={30}
+                        className="w-full px-2.5 py-1 rounded-xl bg-white border-2 border-[#24231F] text-[#20211D] text-xs font-mono shadow-retro-sm focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#20211D] uppercase tracking-wider font-mono mb-1">
+                        Subtitle or date
+                      </label>
+                      <input
+                        type="text"
+                        aria-label="Strip subtitle or date"
+                        value={dateStr}
+                        onChange={(e) => setDateStr(e.target.value)}
+                        maxLength={40}
+                        className="w-full px-2.5 py-1 rounded-xl bg-white border-2 border-[#24231F] text-[#20211D] text-xs font-mono shadow-retro-sm focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {customSidebarTab === 'layout' && (
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#24231F] uppercase tracking-wider font-mono mb-1.5">
-                      <Layers className="w-3.5 h-3.5 text-[#54756B]" />
-                      <span>Layout Format</span>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#20211D] uppercase tracking-wider font-mono mb-1.5">
+                      <Layers className="w-3.5 h-3.5 text-current" />
+                      <span>Layout</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[
@@ -1547,10 +1444,11 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                         { id: 'strip-1x3', label: 'Three Pose Strip' },
                         { id: 'strip-twin', label: '2x4 Twin Strips' },
                         { id: 'grid-2x2', label: 'Dynamic Photo Grid' },
-                        { id: 'scrapbook-freeform', label: '🎀 Freeform Collage' },
+                        { id: 'scrapbook-freeform', label: 'Freeform Collage' },
                       ].map((l) => (
                         <button
                           key={l.id}
+                          aria-pressed={layout === l.id}
                           type="button"
                           onClick={() => {
                             setLayout(l.id as PhotostripLayoutId);
@@ -1558,8 +1456,8 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                           }}
                           className={`px-2.5 py-1.5 rounded-xl text-xs font-bold font-mono border-2 transition text-center shadow-retro-sm ${
                             layout === l.id
-                              ? 'bg-[#54756B] text-white border-[#24231F]'
-                              : 'bg-white/80 border-[#24231F]/30 text-[#24231F] hover:border-[#24231F] hover:bg-white'
+                              ? 'bg-[#20211D] text-white border-[#24231F]'
+                              : 'bg-white/80 border-[#24231F]/30 text-[#20211D] hover:border-[#24231F] hover:bg-white'
                           }`}
                         >
                           {l.label}
@@ -1568,13 +1466,14 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Photo Filter */}
+              )}
+              {customSidebarTab === 'filters' && (
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#24231F] uppercase tracking-wider font-mono mb-1.5">
-                      <Wand2 className="w-3.5 h-3.5 text-[#BA985D]" />
-                      <span>Photo Filter</span>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#20211D] uppercase tracking-wider font-mono mb-1.5">
+                      <Wand2 className="w-3.5 h-3.5 text-current" />
+                      <span>Photo filter</span>
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <div className="grid grid-cols-2 gap-1.5">
                       {[
                         { id: 'none', label: 'Natural' },
                         { id: 'noir', label: 'Noir B&W' },
@@ -1589,12 +1488,13 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       ].map((f) => (
                         <button
                           key={f.id}
+                          aria-pressed={filter === f.id}
                           type="button"
                           onClick={() => setFilter(f.id as PhotoFilterId)}
                           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold font-mono border-2 transition text-center shadow-retro-sm ${
                             filter === f.id
-                              ? 'bg-[#BA985D] text-[#24231F] border-[#24231F]'
-                              : 'bg-white/80 border-[#24231F]/30 text-[#24231F] hover:border-[#24231F] hover:bg-white'
+                              ? 'bg-[#BA985D] text-[#20211D] border-[#24231F]'
+                              : 'bg-white/80 border-[#24231F]/30 text-[#20211D] hover:border-[#24231F] hover:bg-white'
                           }`}
                         >
                           {f.label}
@@ -1603,42 +1503,13 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Custom Text Inputs */}
-                  <div className="space-y-2">
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#24231F] uppercase tracking-wider font-mono mb-1">
-                        Title / Headline
-                      </label>
-                      <input
-                        type="text"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        maxLength={30}
-                        className="w-full px-2.5 py-1 rounded-xl bg-white border-2 border-[#24231F] text-[#24231F] text-xs font-mono shadow-retro-sm focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#24231F] uppercase tracking-wider font-mono mb-1">
-                        Subtitle / Date
-                      </label>
-                      <input
-                        type="text"
-                        value={dateStr}
-                        onChange={(e) => setDateStr(e.target.value)}
-                        maxLength={40}
-                        className="w-full px-2.5 py-1 rounded-xl bg-white border-2 border-[#24231F] text-[#24231F] text-xs font-mono shadow-retro-sm focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                </>
               )}
-
               {/* TAB 2: STICKERS & CHARMS DRAWER */}
               {customSidebarTab === 'stickers' && (
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold font-mono uppercase text-[#24231F]">
-                      Aesthetic Stickers
+                    <span className="text-xs font-bold font-mono uppercase text-[#20211D]">
+                      Sticker library
                     </span>
                     {stickers.length > 0 && (
                       <button
@@ -1653,16 +1524,17 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   </div>
 
                   {/* Sticker Category Chips */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                  <div className="flex flex-wrap gap-1.5 pb-1">
                     {STICKER_CATEGORIES.map((cat) => (
                       <button
                         key={cat.id}
+                          aria-pressed={selectedStickerCategory === cat.id}
                         type="button"
                         onClick={() => setSelectedStickerCategory(cat.id)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold whitespace-nowrap border transition ${
                           selectedStickerCategory === cat.id
-                            ? 'bg-[#B84F3B] text-white border-[#24231F] shadow-sm'
-                            : 'bg-white text-[#24231F] border-[#24231F]/30 hover:bg-[#EEE8DC]'
+                            ? 'bg-[#20211D] text-white border-[#24231F] shadow-sm'
+                            : 'bg-white text-[#20211D] border-[#24231F]/30 hover:bg-[#EFEEE6]'
                         }`}
                       >
                         {cat.label}
@@ -1671,8 +1543,8 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   </div>
 
                   {/* Cute Quick Charms Row */}
-                  <div className="flex items-center gap-1.5 p-1.5 bg-[#F8F5EE] rounded-xl border border-[#24231F]/20">
-                    <span className="text-[10px] font-mono font-bold text-[#24231F]/70 ml-1">Quick:</span>
+                  <div className="flex items-center gap-1.5 p-1.5 bg-[#F8F6ED] rounded-xl border border-[#24231F]/20">
+                    <span className="text-[10px] font-mono font-bold text-[#20211D]/70 ml-1">Quick:</span>
                     {['🎀', '✨', '💖', '🌸'].map((emoji) => (
                       <button
                         key={emoji}
@@ -1687,10 +1559,10 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   </div>
 
                   {/* Grid of Extracted Cutouts */}
-                  <p className="text-[10px] text-[#24231F]/60 font-mono text-center -mt-1">
+                  <p className="text-[10px] text-[#20211D]/60 font-mono text-center -mt-1">
                     Tap to add • Drag to move • Pinch to resize
                   </p>
-                  <div className="grid grid-cols-4 gap-2 max-h-[28dvh] sm:max-h-[38vh] overflow-y-auto p-1">
+                  <div className="edit-sticker-grid grid grid-cols-4 gap-2 p-1">
                     {AVAILABLE_STICKERS.filter((s) => s.category === selectedStickerCategory).map((stk) => (
                       <button
                         key={stk.id}
@@ -1714,18 +1586,18 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
               {/* TAB 3: FREEFORM COLLAGE & SCRAPBOOK DRAG */}
               {customSidebarTab === 'freeform' && (
                 <div className="flex flex-col gap-3">
-                  <div className="bg-[#BA985D]/15 border-2 border-[#BA985D] p-3 rounded-xl text-left">
-                    <h4 className="text-xs font-bold font-retro text-[#24231F] flex items-center gap-1.5 mb-1">
-                      <Hand className="w-4 h-4 text-[#BA985D]" />
+                  <div className="bg-[#F8F6ED] border border-[#D8D9CC] p-3 rounded-xl text-left">
+                    <h4 className="text-xs font-bold font-retro text-[#20211D] flex items-center gap-1.5 mb-1">
+                      <Hand className="w-4 h-4 text-current" />
                       <span>Freeform Photo Arranger</span>
                     </h4>
-                    <p className="text-[11px] font-mono text-[#24231F]/80 leading-relaxed">
+                    <p className="text-[11px] font-mono text-[#20211D]/80 leading-relaxed">
                       Photos are no longer glued to rigid slots! Drag each photo card around the tabletop to create your personal overlapping collage.
                     </p>
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <span className="text-xs font-bold font-mono uppercase text-[#24231F]">
+                    <span className="text-xs font-bold font-mono uppercase text-[#20211D]">
                       Scrapbook Photo Cards ({movableCards.length})
                     </span>
                     {movableCards.map((card) => (
@@ -1737,7 +1609,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                             : 'bg-white border-[#24231F]/20 hover:border-[#24231F]/50'
                         }`}
                       >
-                        <span className="text-xs font-mono font-bold text-[#24231F]">
+                        <span className="text-xs font-mono font-bold text-[#20211D]">
                           📸 Pose #{card.frameIndex + 1}
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -1750,7 +1622,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                                 )
                               )
                             }
-                            className="p-1 rounded bg-[#EEE8DC] text-[#24231F] text-xs font-mono"
+                            className="p-1 rounded bg-[#EFEEE6] text-[#20211D] text-xs font-mono"
                             title="Tilt Left"
                           >
                             ⟲
@@ -1764,7 +1636,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                                 )
                               )
                             }
-                            className="p-1 rounded bg-[#EEE8DC] text-[#24231F] text-xs font-mono"
+                            className="p-1 rounded bg-[#EFEEE6] text-[#20211D] text-xs font-mono"
                             title="Tilt Right"
                           >
                             ⟳
@@ -1778,7 +1650,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                                 )
                               )
                             }
-                            className="p-1 rounded bg-[#EEE8DC] text-[#24231F] text-xs font-mono"
+                            className="p-1 rounded bg-[#EFEEE6] text-[#20211D] text-xs font-mono"
                             title="Enlarge"
                           >
                             +
@@ -1790,7 +1662,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setMovableCards(defaultFreeformCards)}
-                      className="mt-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#24231F]/40 text-xs font-mono font-bold text-[#24231F] hover:bg-white transition"
+                      className="mt-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#24231F]/40 text-xs font-mono font-bold text-[#20211D] hover:bg-white transition"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       Reset Photo Positions
@@ -1806,7 +1678,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             onSendMessage={onSendChatMessage}
             canChat={canChat}
             context="review"
-            className="hidden lg:flex lg:w-[260px] xl:w-[300px] lg:shrink-0 lg:h-[48vh] lg:max-h-[560px]"
+            className="hidden lg:flex lg:w-[260px] xl:w-[300px] lg:shrink-0 lg:h-full lg:min-h-0"
           />
         </div>
         {isChatOpen && (
@@ -1824,33 +1696,23 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
         )}
 
         {/* Action Footer Buttons */}
-        <div className="sticky sm:static bottom-0 bg-[#F8F5EE]/95 backdrop-blur-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3 w-full pt-2 sm:pt-3 border-t-2 border-[#24231F]/15 shrink-0 z-30 pb-1 sm:pb-0 shadow-sm sm:shadow-none">
+        <div className="edit-footer">
           <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-between sm:justify-start">
-            <button
-              type="button"
-              onClick={onRetake}
-              className="retro-btn-cream flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-mono font-bold text-[#24231F] border-2 border-[#24231F] shadow-retro-sm transition"
-            >
-              <RotateCcw className="w-3.5 h-3.5 text-[#B84F3B]" />
-              <span className="hidden xs:inline">Retake Session</span>
-              <span className="xs:hidden">Retake</span>
-            </button>
-
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleCopy}
-                className="retro-btn-cream flex items-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs text-[#24231F] border-2 border-[#24231F] shadow-retro-sm transition active:translate-y-0.5"
+                style={{ display: activeTab === 'strip' ? undefined : 'none' }} onClick={handleCopy}
+                className="retro-btn-cream flex items-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs text-[#20211D] border-2 border-[#24231F] shadow-retro-sm transition active:translate-y-0.5"
                 title="Copy Image"
               >
                 {hasCopied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#54756B]" />
+                    <Check className="w-3.5 h-3.5 text-current" />
                     <span className="hidden sm:inline">Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#B84F3B]" />
+                    <Copy className="w-3.5 h-3.5 text-current" />
                     <span className="hidden sm:inline">Copy Image</span>
                     <span className="sm:hidden">Copy</span>
                   </>
@@ -1859,7 +1721,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
 
               <button
                 type="button"
-                onClick={handleShare}
+                onClick={handleShare} disabled={exportPending}
                 className="retro-btn-teal flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs text-white border-2 border-[#24231F] shadow-retro-sm transition active:translate-y-0.5"
               >
                 <Share2 className="w-3.5 h-3.5" />
@@ -1868,29 +1730,29 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             </div>
           </div>
 
-          <div className="w-full sm:w-auto">
+          <div className="edit-export">
             <button
               type="button"
               onClick={handleDownload}
-              disabled={isExporting}
+              disabled={exportPending}
               className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-retro font-bold text-xs sm:text-sm text-white border-2 border-[#24231F] shadow-retro-sm tracking-wide transition active:translate-y-0.5 ${
-                isExporting ? 'bg-[#B84F3B]/70 cursor-wait' : 'retro-btn-terracotta'
+                isExporting ? 'bg-[#20211D]/70 cursor-wait' : 'retro-btn-terracotta'
               }`}
             >
               {isExporting ? (
                 <>
                   <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                  <span>Rendering HD Strip...</span>
+                  <span>Exporting...</span>
                 </>
               ) : (
                 <>
                   <Download className="w-4 h-4" />
                   <span>
                     {activeTab === 'strip'
-                      ? 'Download High-Res Strip'
+                      ? 'Download strip'
                       : activeTab === 'gif'
-                      ? 'Download Looping GIF'
-                      : 'Download Video Clip'}
+                      ? 'Download GIF'
+                      : 'Download video'}
                   </span>
                 </>
               )}
@@ -1905,7 +1767,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
           {/* Inspector Header */}
           <div className="flex items-center justify-between px-2 sm:px-4 py-2 border-b border-white/15 shrink-0">
             <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-8 h-8 rounded-xl bg-[#B84F3B] border border-white/20 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#20211D] border border-white/20 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Maximize2 className="w-4 h-4" />
               </div>
               <div>
@@ -1945,7 +1807,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setInspectorZoom(1.0)}
-                      className="px-2 py-0.5 text-[10px] font-mono text-[#B84F3B] hover:underline"
+                      className="px-2 py-0.5 text-[10px] font-mono text-current hover:underline"
                       title="Reset Zoom to 100%"
                     >
                       Reset
@@ -1960,7 +1822,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   type="button"
                   onClick={() => { setActiveTab('strip'); setInspectorZoom(1.0); }}
                   className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
-                    activeTab === 'strip' ? 'bg-[#B84F3B] text-white shadow-sm' : 'text-white/70 hover:text-white'
+                    activeTab === 'strip' ? 'bg-[#20211D] text-white shadow-sm' : 'text-white/70 hover:text-white'
                   }`}
                 >
                   Strip
@@ -1969,7 +1831,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   type="button"
                   onClick={() => { setActiveTab('gif'); setInspectorZoom(1.0); }}
                   className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
-                    activeTab === 'gif' ? 'bg-[#B84F3B] text-white shadow-sm' : 'text-white/70 hover:text-white'
+                    activeTab === 'gif' ? 'bg-[#20211D] text-white shadow-sm' : 'text-white/70 hover:text-white'
                   }`}
                 >
                   GIF
@@ -1978,7 +1840,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   type="button"
                   onClick={() => { setActiveTab('video'); setInspectorZoom(1.0); }}
                   className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
-                    activeTab === 'video' ? 'bg-[#B84F3B] text-white shadow-sm' : 'text-white/70 hover:text-white'
+                    activeTab === 'video' ? 'bg-[#20211D] text-white shadow-sm' : 'text-white/70 hover:text-white'
                   }`}
                 >
                   Video
@@ -1989,10 +1851,10 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
               <button
                 type="button"
                 onClick={() => { setIsExpandedPreview(false); setInspectorZoom(1.0); }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F8F5EE] text-[#24231F] hover:bg-white text-xs font-mono font-bold shadow-retro-sm transition active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F8F6ED] text-[#20211D] hover:bg-white text-xs font-mono font-bold shadow-retro-sm transition active:scale-95"
                 title="Exit Full Screen (Esc)"
               >
-                <Minimize2 className="w-3.5 h-3.5 text-[#B84F3B]" />
+                <Minimize2 className="w-3.5 h-3.5 text-current" />
                 <span className="hidden sm:inline">Exit Full Screen</span>
                 <span className="sm:hidden">Exit</span>
               </button>
@@ -2029,7 +1891,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                 </div>
               ) : (
                 <div className="flex flex-col items-center text-white/70">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#B84F3B] border-t-transparent animate-spin mb-2" />
+                  <div className="w-8 h-8 rounded-full border-2 border-[#E3F58C] border-t-transparent animate-spin mb-2" />
                   <p className="text-xs font-mono">Loading full strip preview...</p>
                 </div>
               )
@@ -2094,18 +1956,18 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             <button
               type="button"
               onClick={handleDownload}
-              disabled={isExporting}
+              disabled={exportPending}
               className="retro-btn-terracotta px-4 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-retro font-bold text-white flex items-center gap-2 shadow-retro-sm active:translate-y-0.5"
             >
               <Download className="w-4 h-4" />
-              <span>Download Print</span>
+              <span>{activeTab === 'strip' ? 'Download strip' : activeTab === 'gif' ? 'Download GIF' : 'Download video'}</span>
             </button>
 
             <button
               type="button"
-              onClick={handleCopy}
-              disabled={isExporting}
-              className="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-retro font-bold bg-[#F8F5EE] text-[#24231F] border-2 border-[#24231F] hover:bg-white flex items-center gap-1.5 shadow-retro-sm active:translate-y-0.5"
+              style={{ display: activeTab === 'strip' ? undefined : 'none' }} onClick={handleCopy}
+              disabled={exportPending}
+              className="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-retro font-bold bg-[#F8F6ED] text-[#20211D] border-2 border-[#24231F] hover:bg-white flex items-center gap-1.5 shadow-retro-sm active:translate-y-0.5"
             >
               {hasCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
               <span>{hasCopied ? 'Copied!' : 'Copy'}</span>
@@ -2114,8 +1976,8 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             <button
               type="button"
               onClick={handleShare}
-              disabled={isExporting}
-              className="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-retro font-bold bg-[#54756B] text-white border-2 border-[#24231F] hover:bg-[#5b8f95] flex items-center gap-1.5 shadow-retro-sm active:translate-y-0.5"
+              disabled={exportPending}
+              className="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-retro font-bold bg-[#20211D] text-white border-2 border-[#24231F] hover:bg-[#5b8f95] flex items-center gap-1.5 shadow-retro-sm active:translate-y-0.5"
             >
               <Share2 className="w-4 h-4" />
               <span>Share</span>

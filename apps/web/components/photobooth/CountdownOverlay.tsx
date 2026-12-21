@@ -132,7 +132,7 @@ export const CountdownOverlay: React.FC<CountdownOverlayProps> = ({
         <div className="flex flex-col items-center">
           {/* Pose Header Banner - Translucent */}
           <div className="mb-3 px-5 py-1.5 rounded-full bg-black/40 backdrop-blur-[2px] border border-white/40 shadow-md flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFB69B] animate-pulse" />
+            <Sparkles className="w-3.5 h-3.5 text-[#E3F58C] animate-pulse" />
             <span className="font-retro font-bold text-xs sm:text-sm tracking-widest text-white uppercase drop-shadow-sm">
               {retakePoseNumber ? `· · · RETAKING POSE #${retakePoseNumber} · · ·` : `· · · POSE ${currentPoseIndex} OF ${totalShots} · · ·`}
             </span>
@@ -142,7 +142,7 @@ export const CountdownOverlay: React.FC<CountdownOverlayProps> = ({
           <div className="relative flex items-center justify-center w-40 h-40 rounded-full bg-black/25 backdrop-blur-[2px] border-2 border-white/60 shadow-xl transition-transform transform scale-100">
             {isIntermission ? (
               <div className="text-center px-2">
-                <span className="text-xl font-retro font-bold text-[#FFD166] uppercase tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                <span className="text-xl font-retro font-bold text-[#E3F58C] uppercase tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                   Switch Pose!
                 </span>
               </div>
@@ -156,7 +156,7 @@ export const CountdownOverlay: React.FC<CountdownOverlayProps> = ({
           {/* Bottom Pose Prompt - Translucent */}
           <div className="mt-4 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-[2px] border border-white/30 shadow-md">
             <p className="text-xs font-retro font-bold tracking-widest uppercase text-white/95 flex items-center gap-2 drop-shadow-sm">
-              <Camera className="w-3.5 h-3.5 text-[#FFB69B] animate-bounce" />
+              <Camera className="w-3.5 h-3.5 text-[#E3F58C] animate-bounce" />
               {isIntermission ? 'GET READY FOR NEXT SHOT!' : 'STRIKE A POSE!'}
             </p>
           </div>

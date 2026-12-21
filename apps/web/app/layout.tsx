@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './room.css';
+import './booth-motion.css';
 
 export const metadata: Metadata = {
   title: 'Retrobooth — Photos Together, From Anywhere',
@@ -17,9 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#F8F5EE',
+  themeColor: '#20211D',
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased selection:bg-[#B84F3B] selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-[#E3F58C] selection:text-[#20211D]">
         {children}
       </body>
     </html>

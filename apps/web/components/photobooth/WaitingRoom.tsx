@@ -46,8 +46,8 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
         <div className="mt-10 grid items-start gap-6 lg:mt-14 lg:grid-cols-[1.05fr_.95fr]">
           <section>
             <div className="eyebrow"><span className="eyebrow-line" /> THE ROOM IS OPEN</div>
-            <h1 className="waiting-title mt-4">Everyone looks better <em>together.</em></h1>
-            <p className="mt-5 max-w-[510px] text-sm leading-relaxed text-[#706B63] sm:text-base">Invite your friends into the booth. Once they arrive, you can see each other live and capture the same moment.</p>
+            <h1 className="waiting-title mt-4">Ready to <em>pose?</em></h1>
+            <p className="mt-5 max-w-[510px] text-sm leading-relaxed text-[#706B63] sm:text-base">Share the link or room code so your friends can join you on camera.</p>
 
             <div className="invite-ticket mt-8">
               <div className="ticket-label"><span>YOUR ROOM CODE</span><span>SHARE THIS WITH FRIENDS</span></div>
@@ -81,7 +81,7 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
                   </div>
                 ))}
               </div>
-              {others.length === 0 && <div className="waiting-note mt-4">Waiting for friends? Send the link above, or head in and get ready to pose.</div>}
+              {others.length === 0 && <div className="waiting-note mt-4">Friends will appear here when they join.</div>}
             </div>
           </aside>
         </div>

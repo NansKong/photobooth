@@ -36,7 +36,9 @@ export async function shareImageBlob(blob: Blob, title: string = 'Our Virtual Ph
   try {
     if (!navigator.share) return false;
 
-    const file = new File([blob], 'photobooth.png', { type: 'image/png' });
+    const type = blob.type.split(';')[0] || 'image/png';
+    const ext = type.split('/')[1];
+    const file = new File([blob], 'photobooth.' + ext, { type });
     if (navigator.canShare && !navigator.canShare({ files: [file] })) {
       return false;
     }

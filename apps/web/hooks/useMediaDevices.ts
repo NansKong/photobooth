@@ -262,6 +262,8 @@ export function useMediaDevices(options: UseMediaDevicesOptions = {}) {
   }, []);
 
   const startVirtualStream = useCallback((label: string = 'Demo User') => {
+    // Ignore a pending device request if the user switches to the demo.
+    generationRef.current++;
     stopCurrentStream();
     if (virtualCanvasIntervalRef.current) {
       window.clearInterval(virtualCanvasIntervalRef.current);

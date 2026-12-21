@@ -115,27 +115,27 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
         <button
           onClick={onClose}
           type="button"
-          className="absolute top-4 right-4 p-1.5 rounded-lg bg-[#F8F5EE] border border-[#24231F] text-[#24231F] hover:bg-white active:scale-95 transition"
+          className="absolute top-4 right-4 p-1.5 rounded-lg bg-[#F8F6ED] border border-[#20211D] text-[#20211D] hover:bg-white active:scale-95 transition"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Header */}
         <div className="flex items-center gap-2.5 mb-3">
-          <div className="w-10 h-10 rounded-xl bg-[#54756B] border-2 border-[#24231F] shadow-retro-sm flex items-center justify-center text-white">
+          <div className="w-10 h-10 rounded-xl bg-[#34382C] border-2 border-[#20211D] shadow-retro-sm flex items-center justify-center text-white">
             <Globe className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-retro text-xl sm:text-2xl text-[#24231F]">NETWORK & TURN RELAY</h3>
-            <p className="text-[#24231F]/70 text-xs font-mono">
+            <h3 className="font-retro text-xl sm:text-2xl text-[#20211D]">NETWORK & TURN RELAY</h3>
+            <p className="text-[#20211D]/70 text-xs font-mono">
               Fix laptop-to-laptop connections across different Wi-Fi networks
             </p>
           </div>
         </div>
 
         {/* Diagnostic Explanation Banner */}
-        <div className="mb-4 p-3 rounded-xl bg-[#F8F5EE] border border-[#24231F]/20 text-xs font-mono text-[#24231F]/90 space-y-1">
-          <div className="flex items-center gap-1.5 font-bold text-[#B84F3B]">
+        <div className="mb-4 p-3 rounded-xl bg-[#F8F6ED] border border-[#20211D]/20 text-xs font-mono text-[#20211D]/90 space-y-1">
+          <div className="flex items-center gap-1.5 font-bold text-[#34382C]">
             <Zap className="w-3.5 h-3.5" />
             <span>Why is TURN Relay Required?</span>
           </div>
@@ -146,17 +146,17 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
         {/* Mode Selector Tabs */}
         <div className="mb-4">
-          <label className="block text-xs font-retro text-[#24231F] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-retro text-[#20211D] uppercase tracking-wider mb-1.5">
             Relay Provider Mode
           </label>
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EEE8DC] border border-[#24231F]/30 text-xs font-retro">
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EDF0E1] border border-[#20211D]/30 text-xs font-retro">
             <button
               type="button"
               onClick={() => setMode('default')}
               className={`py-1.5 px-2 rounded-lg text-center transition ${
                 mode === 'default'
-                  ? 'bg-white text-[#24231F] shadow-sm font-bold border border-[#24231F]'
-                  : 'text-[#24231F]/70 hover:text-[#24231F]'
+                  ? 'bg-white text-[#20211D] shadow-sm font-bold border border-[#20211D]'
+                  : 'text-[#20211D]/70 hover:text-[#20211D]'
               }`}
             >
               Hosted TURN
@@ -166,8 +166,8 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
               onClick={() => setMode('custom')}
               className={`py-1.5 px-2 rounded-lg text-center transition ${
                 mode === 'custom'
-                  ? 'bg-white text-[#24231F] shadow-sm font-bold border border-[#24231F]'
-                  : 'text-[#24231F]/70 hover:text-[#24231F]'
+                  ? 'bg-white text-[#20211D] shadow-sm font-bold border border-[#20211D]'
+                  : 'text-[#20211D]/70 hover:text-[#20211D]'
               }`}
             >
               Custom TURN
@@ -177,9 +177,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
         {/* Mode C: Custom TURN Configuration */}
         {mode === 'custom' && (
-          <div className="mb-4 p-3.5 rounded-xl bg-white border border-[#24231F]/20 space-y-2.5 animate-fadeIn">
+          <div className="mb-4 p-3.5 rounded-xl bg-white border border-[#20211D]/20 space-y-2.5 animate-fadeIn">
             <div>
-              <label className="block text-[11px] font-mono text-[#24231F]/80 mb-0.5">
+              <label className="block text-[11px] font-mono text-[#20211D]/80 mb-0.5">
                 TURN URLs (one per line)
               </label>
               <textarea
@@ -187,13 +187,13 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                 onChange={(e) => setTurnUrls(e.target.value)}
                 placeholder="turn:relay.example.com:443?transport=tcp&#10;turn:relay.example.com:3478"
                 rows={2}
-                className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#24231F]/30 bg-[#F8F5EE] focus:outline-none focus:border-[#B84F3B]"
+                className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#20211D]/30 bg-[#F8F6ED] focus:outline-none focus:border-[#34382C]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] font-mono text-[#24231F]/80 mb-0.5">
+                <label className="block text-[11px] font-mono text-[#20211D]/80 mb-0.5">
                   Username
                 </label>
                 <input
@@ -201,11 +201,11 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   value={turnUsername}
                   onChange={(e) => setTurnUsername(e.target.value)}
                   placeholder="username"
-                  className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#24231F]/30 bg-[#F8F5EE] focus:outline-none focus:border-[#B84F3B]"
+                  className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#20211D]/30 bg-[#F8F6ED] focus:outline-none focus:border-[#34382C]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono text-[#24231F]/80 mb-0.5">
+                <label className="block text-[11px] font-mono text-[#20211D]/80 mb-0.5">
                   Password / Credential
                 </label>
                 <input
@@ -213,7 +213,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                   value={turnCredential}
                   onChange={(e) => setTurnCredential(e.target.value)}
                   placeholder="password"
-                  className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#24231F]/30 bg-[#F8F5EE] focus:outline-none focus:border-[#B84F3B]"
+                  className="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-[#20211D]/30 bg-[#F8F6ED] focus:outline-none focus:border-[#34382C]"
                 />
               </div>
             </div>
@@ -222,9 +222,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
         {/* Mode A: Default Info */}
         {mode === 'default' && (
-          <div className="mb-4 p-3 rounded-xl bg-white border border-[#24231F]/20 text-xs font-mono text-[#24231F]/80">
-            <p className="flex items-center gap-1.5 font-bold text-[#24231F] mb-1">
-              <Server className="w-3.5 h-3.5 text-[#54756B]" />
+          <div className="mb-4 p-3 rounded-xl bg-white border border-[#20211D]/20 text-xs font-mono text-[#20211D]/80">
+            <p className="flex items-center gap-1.5 font-bold text-[#20211D] mb-1">
+              <Server className="w-3.5 h-3.5 text-[#34382C]" />
               Hosted Metered TURN
             </p>
             <p className="text-[11px]">
@@ -234,9 +234,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
         )}
 
         {/* Live Connectivity Test Section */}
-        <div className="mb-4 p-3 rounded-xl bg-[#F8F5EE] border border-[#24231F]/20">
+        <div className="mb-4 p-3 rounded-xl bg-[#F8F6ED] border border-[#20211D]/20">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-retro text-[#24231F]">ICE & RELAY TEST</span>
+            <span className="text-xs font-retro text-[#20211D]">ICE & RELAY TEST</span>
             <button
               type="button"
               onClick={handleRunDiagnostic}
@@ -259,9 +259,9 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
 
           {/* Test Results */}
           {diagnosticResult && (
-            <div className="space-y-1.5 pt-2 border-t border-[#24231F]/20 text-xs font-mono animate-fadeIn">
+            <div className="space-y-1.5 pt-2 border-t border-[#20211D]/20 text-xs font-mono animate-fadeIn">
               <div className="flex items-center justify-between">
-                <span className="text-[#24231F]/70">STUN Hole-Punching:</span>
+                <span className="text-[#20211D]/70">STUN Hole-Punching:</span>
                 <span
                   className={`font-bold flex items-center gap-1 ${
                     diagnosticResult.hasStun ? 'text-emerald-700' : 'text-rose-600'
@@ -282,7 +282,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#24231F]/70">TURN Relay (Cross-NAT):</span>
+                <span className="text-[#20211D]/70">TURN Relay (Cross-NAT):</span>
                 <span
                   className={`font-bold flex items-center gap-1 ${
                     diagnosticResult.hasRelay ? 'text-emerald-700' : 'text-amber-700'
@@ -302,7 +302,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
                 </span>
               </div>
 
-              <div className="text-[10px] text-[#24231F]/60 pt-1">
+              <div className="text-[10px] text-[#20211D]/60 pt-1">
                 Candidate types: {diagnosticResult.candidateTypes.join(', ') || 'none'} • {diagnosticResult.durationMs}ms
               </div>
 
@@ -323,11 +323,11 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
         )}
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#24231F]/20">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#20211D]/20">
           <button
             type="button"
             onClick={handleReset}
-            className="px-3 py-2 rounded-xl text-xs font-mono text-[#24231F]/70 hover:text-[#24231F] hover:underline"
+            className="px-3 py-2 rounded-xl text-xs font-mono text-[#20211D]/70 hover:text-[#20211D] hover:underline"
           >
             Reset to Default
           </button>
@@ -336,7 +336,7 @@ export const NetworkSettingsModal: React.FC<NetworkSettingsModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl retro-btn-cream text-xs font-bold text-[#24231F]"
+              className="px-3.5 py-2 rounded-xl retro-btn-cream text-xs font-bold text-[#20211D]"
             >
               Cancel
             </button>

@@ -1,0 +1,63 @@
+/* Scope press feedback to controls. The WebGL camera, canvas and draggable
+   editor layers keep their own input handling and transforms. */
+:is(.studio-nav, .studio-actions, .join-dialog, .camera-toolbar,
+    .camera-shot-picker, .booth-header, .onboarding-card, .waiting-shell,
+    .room-chat-shell, .booth-editor .studio-sidebar) button,
+.studio .open-studio,
+.booth-editor :is(.retro-btn-terracotta, .retro-btn-cream, .retro-btn-teal) {
+  transition: color 200ms ease, background-color 200ms ease,
+    border-color 200ms ease, box-shadow 200ms ease, transform 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.studio-nav, .studio-actions, .join-dialog, .camera-toolbar,
+      .camera-shot-picker, .booth-header, .onboarding-card, .waiting-shell,
+      .room-chat-shell, .booth-editor .studio-sidebar) button:enabled:active,
+  .studio .open-studio:enabled:active,
+  .booth-editor :is(.retro-btn-terracotta, .retro-btn-cream, .retro-btn-teal):enabled:active {
+    transform: scale(.98);
+  }
+
+  .studio .join-dialog[open] {
+    animation: booth-dialog-in 200ms ease-out;
+  }
+
+  /* Opacity keeps fixed descendants and sticker coordinates viewport-relative. */
+  .studio .join-dialog[open]::backdrop,
+  .onboarding-card,
+  .booth-editor {
+    animation: booth-fade-in 200ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio button > .lucide-arrow-right {
+    transition: transform 200ms ease-out;
+  }
+
+  .studio button:enabled:hover > .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.studio-nav, .studio-actions, .join-dialog, .camera-toolbar,
+      .camera-shot-picker, .booth-header, .onboarding-card, .waiting-shell,
+      .room-chat-shell, .booth-editor .studio-sidebar) button:is(:hover, :active),
+  .studio .open-studio:is(:hover, :active),
+  .booth-editor :is(.retro-btn-terracotta, .retro-btn-cream, .retro-btn-teal):is(:hover, :active) {
+    transform: none;
+  }
+
+  :is(.onboarding-card, .camera-toolbar, .waiting-shell) :is(.animate-ping, .animate-bounce, .animate-pulse) {
+    animation: none;
+  }
+}
+
+@keyframes booth-dialog-in {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+@keyframes booth-fade-in {
+  from { opacity: 0; }
+}
