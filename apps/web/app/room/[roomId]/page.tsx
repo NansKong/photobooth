@@ -735,8 +735,8 @@ export default function RoomPage() {
   if (!room) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
-        <div className="w-12 h-12 rounded-full border-4 border-[#20211D] border-t-transparent animate-spin mb-4" />
-        <p className="text-[#20211D] font-display font-medium">Entering Photobooth Room #{roomId}...</p>
+        <div className="w-12 h-12 rounded-full border-4 border-[var(--ink)] border-t-transparent animate-spin mb-4" />
+        <p className="text-[var(--ink)] font-display font-medium">Entering Photobooth Room #{roomId}...</p>
       </div>
     );
   }

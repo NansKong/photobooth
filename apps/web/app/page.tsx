@@ -52,7 +52,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     label: 'INVITE',
     title: 'Send a link across miles',
     description:
-      'Open a private room in one click and drop the six-letter code to your partner or friends — no matter what city or time zone they are in.',
+      'Open a private room in one click and drop the six-character code to your partner or friends — no matter what city or time zone they are in.',
     meta: 'FRAME 01 / 04 · LONG DISTANCE',
     image: '/images/editorial-film-studio.jpg',
     alt: 'Vintage 35mm film rolls and contact sheets ready for a private online booth session',
@@ -297,7 +297,7 @@ export default function LandingPage() {
         <div className="rb-hero-backdrop" aria-hidden="true" />
         <div className="rb-grain" aria-hidden="true" />
 
-        {/* Floating Glass Pill Navigation */}
+        {/* Masthead */}
         <header className="rb-nav-wrap" data-hero-anim="nav">
           <nav className="rb-nav-pill" aria-label="Primary">
             <a href="/" className="rb-brand" aria-label="Retrobooth home">
@@ -349,7 +349,7 @@ export default function LandingPage() {
           )}
         </header>
 
-        {/* Massive Wordmark behind 3D Camera */}
+        {/* Print title */}
         <div className="rb-hero-wordmark-wrap" aria-hidden="true" data-hero-anim="wordmark">
           <p className="rb-hero-wordmark">Retrobooth</p>
         </div>
@@ -371,15 +371,14 @@ export default function LandingPage() {
             <h1 className="rb-hero-subtitle">
               Same moment,
               <br />
-              miles apart
+              <em>miles apart.</em>
             </h1>
           </div>
 
           <div className="rb-hero-right" data-hero-anim="right">
             <div className="rb-bracket-blurb">
               <p>
-                An online photobooth for long-distance friends and couples. Open a room, pose live
-                together, and save the same strip whenever you want.
+                Share a link, pose together online, and take home the same photo strip.
               </p>
             </div>
             <div className="rb-hero-actions">
@@ -402,9 +401,9 @@ export default function LandingPage() {
         {/* Bottom Hairline Meta Strip */}
         <div className="rb-hero-bottom" data-hero-anim="meta">
           <div className="rb-hero-bottom-inner">
-            <span className="rb-mono-meta">ZERO SIGN-UP · ANYTIME</span>
+            <span className="rb-mono-meta">NO SIGN-UP · FREE TO USE</span>
             <span className="rb-mono-meta rb-hero-bottom-right">
-              SYNCED COUNTDOWN <span aria-hidden="true">·</span> P2P WEBRTC <span aria-hidden="true">·</span> NO SIGN-UP
+              SYNCED COUNTDOWN <span aria-hidden="true">·</span> PHOTO STRIPS <span aria-hidden="true">·</span> GIFS
             </span>
           </div>
         </div>
@@ -450,7 +449,7 @@ export default function LandingPage() {
                 </p>
                 <button
                   type="button"
-                  className="rb-btn rb-btn-lime"
+                  className="rb-btn rb-btn-orange"
                   onClick={handleCreateRoom}
                   disabled={isCreating}
                 >
@@ -471,8 +470,8 @@ export default function LandingPage() {
                   <span>Browser Native</span>
                 </div>
                 <div className="rb-stat-card rb-stat-bottom-right">
-                  <strong>0ms</strong>
-                  <span>Account Friction</span>
+                  <strong>No</strong>
+                  <span>Account needed</span>
                 </div>
               </div>
             </div>
@@ -626,7 +625,7 @@ export default function LandingPage() {
 
               <button
                 type="button"
-                className="rb-btn rb-btn-lime"
+                className="rb-btn rb-btn-orange"
                 onClick={handleCreateRoom}
                 disabled={isCreating}
               >
@@ -674,7 +673,7 @@ export default function LandingPage() {
 
               <button
                 type="button"
-                className="rb-btn rb-btn-lime"
+                className="rb-btn rb-btn-orange"
                 onClick={handleCreateRoom}
                 disabled={isCreating}
               >
@@ -730,7 +729,7 @@ export default function LandingPage() {
 
               <article className="rb-format-card rb-format-live" data-reveal="">
                 <div className="rb-format-top">
-                  <span className="rb-format-badge rb-format-badge-lime">
+                  <span className="rb-format-badge rb-format-badge-orange">
                     <Users size={14} aria-hidden="true" />
                     MOST POPULAR
                   </span>
@@ -747,7 +746,7 @@ export default function LandingPage() {
                 <ul className="rb-format-list">
                   <li>
                     <Check size={15} aria-hidden="true" />
-                    Share a 6-letter code or QR invite link
+                    Share a 6-character code or QR invite link
                   </li>
                   <li>
                     <Check size={15} aria-hidden="true" />

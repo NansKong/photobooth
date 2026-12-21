@@ -1,10 +1,10 @@
 :root {
-  --ink: #000000;
-  --paper: #F5F4EF;
-  --lime: #C4E986;
-  --quiet: #4A4D45;
-  --line: #E3E2DA;
-  --surface-white: #FFFFFF;
+  --ink: #251B16;
+  --paper: #FFF2D9;
+  --lime: #FF7546;
+  --quiet: #654C3B;
+  --line: #D8BEA1;
+  --surface-white: #FFFBF1;
 }
 .booth-room {
   background: #0D0E0C;
@@ -64,7 +64,7 @@
 .toolbar-hardware button { padding:0; width:42px; }
 .toolbar-hardware button[data-off=true] { color:#ffbbab; background:#ffac9520; }
 .toolbar-hardware button:last-child { color:#ffb49d; }
-:is(.booth-room,.waiting-shell,.onboarding-shell) button:focus-visible { outline:3px solid #89ac30; outline-offset:2px; }
+:is(.booth-room,.waiting-shell,.onboarding-shell) button:focus-visible { outline:3px solid #AA3016; outline-offset:2px; }
 @media(max-width:1023px) {
   .booth-header .mobile-chat { display:flex; }
   .toolbar-tools button { flex-direction:column; gap:3px; font-size:12px; padding:4px 9px; border-radius:14px; }
@@ -116,7 +116,7 @@
 .waiting-shell .primary-action:hover { background:#1d1f1b; }
 .waiting-shell .invite-ticket { border-radius:24px; border-color:var(--line); background:var(--surface-white); box-shadow:0 16px 36px rgba(0,0,0,0.05); }
 .waiting-shell .ticket-copy { background:var(--lime); color:var(--ink); border-radius:999px; }
-.waiting-shell .ticket-copy:hover { background:#b6dc76; }
+.waiting-shell .ticket-copy:hover { background:#FF986D; }
 .waiting-shell .ticket-icon { border-radius:999px; border-color:var(--line); background:var(--paper); }
 .waiting-shell .waiting-aside { border-radius:24px; border-color:var(--line); background:var(--surface-white); box-shadow:0 16px 36px rgba(0,0,0,0.05); }
 .waiting-step,.ticket-label,.waiting-shell .eyebrow { font-family:'Courier Prime', monospace; letter-spacing:.08em; }
@@ -129,7 +129,7 @@
 .onboarding-card input { border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:none; font-size:16px; color:var(--ink); }
 .onboarding-card input:focus { border-color:var(--ink); box-shadow:0 0 0 3px var(--lime); }
 .onboarding-card .retro-btn-terracotta,.booth-room > .absolute .retro-btn-terracotta { color:var(--ink); background:var(--lime); border:0; border-radius:999px; box-shadow:none; text-transform:none; letter-spacing:0; font-size:14px; font-weight:700; }
-.onboarding-card .retro-btn-terracotta:hover { background:#b6dc76; }
+.onboarding-card .retro-btn-terracotta:hover { background:#FF986D; }
 .onboarding-card form .retro-btn-terracotta { color:#FFFFFF; background:var(--ink); border-radius:999px; }
 .onboarding-card .retro-btn-cream { background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:999px; box-shadow:none; }
 .booth-room > .absolute .retro-card { background:var(--surface-white); border:1px solid var(--line); border-radius:24px; box-shadow:0 24px 60px rgba(0,0,0,0.18); }

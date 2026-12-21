@@ -19,7 +19,7 @@
 }
 .booth-editor .font-mono { font-family:inherit; }
 .booth-editor button { box-shadow:none; font-weight:600; }
-.booth-editor :focus-visible { outline:3px solid #8ca538; outline-offset:1px; }
+.booth-editor :focus-visible { outline:3px solid #AA3016; outline-offset:1px; }
 .booth-editor .edit-header,.edit-brand,.edit-tools,.edit-footer,.edit-formats,.edit-formats button {
   display:flex;
   align-items:center;

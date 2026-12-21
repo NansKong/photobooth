@@ -82,3 +82,6 @@ $RECYCLE.BIN/
 *~
 
 .vercel
+
+# Local Rex council records & caches
+.rex/

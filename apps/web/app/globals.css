@@ -346,19 +346,19 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 
 /* Retrobooth 2026 landing-harmonized theme override */
 :root {
-  --retro-teal: #4A4D45;
-  --retro-teal-bg: #0D0E0C;
-  --retro-cream: #F5F4EF;
-  --retro-cream-paper: #EBEAE3;
-  --retro-terracotta: #000000;
-  --retro-charcoal: #000000;
-  --retro-mustard: #C4E986;
+  --retro-teal: #654C3B;
+  --retro-teal-bg: #251B16;
+  --retro-cream: #FFF2D9;
+  --retro-cream-paper: #F5E3C5;
+  --retro-terracotta: #AA3016;
+  --retro-charcoal: #251B16;
+  --retro-mustard: #FF7546;
   --font-retro: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-  background: #F5F4EF;
-  color: #000000;
+  background: #FFF2D9;
+  color: #251B16;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -368,10 +368,10 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 
 .retro-card,
 .retro-card-sm {
-  background: #FFFFFF;
-  border: 1px solid #E3E2DA;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, .07), 0 2px 8px rgba(0, 0, 0, .03);
-  border-radius: 24px;
+  background: #FFFBF1;
+  border: 1px solid #D8BEA1;
+  box-shadow: 0 20px 55px rgba(77, 33, 13, .08), 0 2px 8px rgba(77, 33, 13, .04);
+  border-radius: 16px;
 }
 
 .retro-btn-terracotta,
@@ -384,9 +384,9 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.retro-btn-terracotta { background: #000000; color: #FFFFFF; }
-.retro-btn-terracotta:hover { background: #1E201C; }
-.retro-btn-cream { background: #F5F4EF; color: #000000; border-color: #E3E2DA; }
-.retro-btn-cream:hover { background: #FFFFFF; }
-.retro-btn-teal { background: #C4E986; color: #000000; }
-.retro-btn-teal:hover { background: #B5DC74; }
+.retro-btn-terracotta { background: #251B16; color: #FFF2D9; }
+.retro-btn-terracotta:hover { background: #AA3016; }
+.retro-btn-cream { background: #FFF2D9; color: #251B16; border-color: #D8BEA1; }
+.retro-btn-cream:hover { background: #FFFBF1; }
+.retro-btn-teal { background: #FF7546; color: #251B16; }
+.retro-btn-teal:hover { background: #FF986D; }

@@ -83,7 +83,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 onboarding-shell backdrop-blur-md animate-fadeIn select-none overflow-y-auto">
       <div className="w-full max-w-[500px] retro-card onboarding-card p-5 sm:p-8 text-center relative my-auto">
         {/* Header Icon */}
-        <div className="w-12 h-12 rounded-2xl bg-[#E3F58C] flex items-center justify-center text-[#20211D] mx-auto mb-2.5">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--film-orange)] flex items-center justify-center text-[#20211D] mx-auto mb-2.5">
           <Camera className="w-6 h-6" />
         </div>
 
@@ -126,7 +126,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
             <div className="flex flex-col items-center p-4 text-center w-full">
               {isLoading ? (
                 <>
-                  <Loader2 className="w-8 h-8 text-[#E3F58C] animate-spin mb-2" />
+                  <Loader2 className="w-8 h-8 text-[var(--film-orange)] animate-spin mb-2" />
                   <p className="text-xs text-[#F8F6ED] font-retro tracking-wide">Connecting to camera...</p>
                   {onUseDemoCamera && <button type="button" className="mt-3 retro-btn-cream px-4 py-2 text-sm rounded-xl" onClick={onUseDemoCamera}>Use demo camera</button>}
                 </>

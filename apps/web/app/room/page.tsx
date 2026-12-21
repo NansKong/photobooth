@@ -12,12 +12,12 @@ export default function RoomIndexPage() {
 
   return (
     <div
-      className="flex min-h-screen items-center justify-center bg-[#F5F4EF] px-6 text-black"
+      className="flex min-h-screen items-center justify-center px-6"
       style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}
     >
-      <div className="rounded-3xl border border-[#E3E2DA] bg-white px-8 py-6 text-center shadow-[0_18px_40px_rgba(0,0,0,0.06)]">
+      <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface-white)] px-8 py-6 text-center shadow-[0_18px_40px_rgba(0,0,0,0.06)]">
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#4A4D45]"
+          className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--quiet)]"
           style={{ fontFamily: "'Courier Prime', monospace" }}
         >
           RETROBOOTH

@@ -964,7 +964,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       }}
                       className={`flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
                         stripViewMode === 'fit'
-                          ? 'bg-[#E3F58C] text-[#20211D] shadow-xs'
+                          ? 'bg-[var(--film-orange)] text-[#20211D] shadow-xs'
                           : 'text-white/60 hover:text-white hover:bg-white/10'
                       }`}
                       title="Fit entire photostrip in view (all poses visible at once)"
@@ -981,7 +981,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                       }}
                       className={`flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold transition ${
                         stripViewMode === 'scroll'
-                          ? 'bg-[#E3F58C] text-[#20211D] shadow-xs'
+                          ? 'bg-[var(--film-orange)] text-[#20211D] shadow-xs'
                           : 'text-white/60 hover:text-white hover:bg-white/10'
                       }`}
                       title="Zoom in and scroll poses to decorate up-close"
@@ -1180,7 +1180,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                   </div>
                 ) : (
                   <div className="flex flex-col items-center text-white/70">
-                    <div className="w-8 h-8 rounded-full border-2 border-[#E3F58C] border-t-transparent animate-spin mb-2" />
+                    <div className="w-8 h-8 rounded-full border-2 border-[var(--film-orange)] border-t-transparent animate-spin mb-2" />
                     <p className="text-xs font-mono">Composing photostrip...</p>
                   </div>
                 )}
@@ -1209,7 +1209,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
               <div className="flex flex-col items-center justify-center flex-1 w-full min-h-0 overflow-hidden p-2 sm:p-4">
                 {isGeneratingGif ? (
                   <div className="flex flex-col items-center text-white/90">
-                    <div className="w-10 h-10 rounded-full border-3 border-[#E3F58C] border-t-transparent animate-spin mb-3" />
+                    <div className="w-10 h-10 rounded-full border-3 border-[var(--film-orange)] border-t-transparent animate-spin mb-3" />
                     <p className="text-xs font-bold font-retro tracking-wide">Encoding Looping GIF...</p>
                     <p className="text-[11px] text-white/70 font-mono mt-1">Stitching poses into animated loop</p>
                   </div>
@@ -1891,7 +1891,7 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
                 </div>
               ) : (
                 <div className="flex flex-col items-center text-white/70">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#E3F58C] border-t-transparent animate-spin mb-2" />
+                  <div className="w-8 h-8 rounded-full border-2 border-[var(--film-orange)] border-t-transparent animate-spin mb-2" />
                   <p className="text-xs font-mono">Loading full strip preview...</p>
                 </div>
               )

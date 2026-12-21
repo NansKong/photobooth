@@ -1,0 +1,103 @@
+/* Room-only color and type treatment. Photo canvases keep their original colors. */
+.film-room {
+  --ink: #251b16;
+  --paper: #fff2d9;
+  --quiet: #654c3b;
+  --line: #d8bea1;
+  --surface-white: #fffbf1;
+  --film-orange: #ff7546;
+  --film-red: #aa3016;
+  --film-serif: "Playfair Display", Georgia, serif;
+  --lime: var(--film-orange);
+  --retro-cream: var(--paper);
+  --retro-charcoal: var(--ink);
+  --retro-mustard: var(--film-orange);
+  --retro-terracotta: var(--film-red);
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), system-ui, sans-serif;
+  accent-color: var(--film-red);
+  scrollbar-color: #ad8468 transparent;
+}
+
+.film-room :is(.booth-room,.waiting-shell,.onboarding-shell,.booth-editor) { font-family: inherit; }
+.film-room :is(.waiting-title,.brand-name,.onboarding-card h2,.edit-brand h2,.room-chat-header h3,.waiting-aside h2) {
+  font-family: var(--film-serif);
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.film-room :is(.onboarding-card,.waiting-aside,.invite-ticket,.retro-card,.studio-sidebar) {
+  border-color: var(--line);
+  background: var(--surface-white);
+  box-shadow: 0 10px 28px #4d210d14, 0 2px 0 #78472914;
+}
+.film-room .onboarding-shell {
+  background:
+    radial-gradient(ellipse at 25% 0%, #a35230, transparent 61%),
+    linear-gradient(150deg, #663421, #251b16 73%);
+}
+.film-room .onboarding-card { color: var(--ink); }
+.film-room .onboarding-card .retro-btn-terracotta:hover,
+.film-room .ticket-copy:hover,.film-room .toolbar-shutter button:enabled:hover {
+  background: #ff986d;
+  color: var(--ink);
+}
+.film-room .waiting-shell {
+  background: radial-gradient(ellipse at 10% 0%, #fffcf4, transparent 70%), var(--paper);
+}
+.film-room .waiting-title em {
+  background: none;
+  font-style: italic;
+  color: var(--film-red);
+}
+.film-room .brand-name span,.film-room .ticket-label { color: var(--film-red); }
+.film-room .waiting-aside h2 { font-size: 1.2rem; }
+.film-room .waiting-note,.film-room .presence-avatar { background: var(--paper); color: var(--ink); }
+.film-room .waiting-shell .primary-action:hover { background: var(--film-red); color: var(--paper); }
+.film-room .waiting-shell .primary-action + p,.film-room .room-chat-header p { color: var(--quiet); }
+.film-room .waiting-shell .eyebrow-line { background: var(--film-red); }
+.film-room .ticket-main { background: linear-gradient(90deg, #fff2d9, #fff8e9); }
+
+.film-room .booth-room { background: radial-gradient(ellipse at top, #492b1e, var(--ink) 75%); }
+.film-room .camera-view { background: #170f0b; }
+.film-room .camera-toolbar {
+  border-color: #ffe3be36;
+  background: #3d2a21;
+  box-shadow: inset 0 1px #ffedce12;
+}
+.film-room .booth-header .room-return { font-family: var(--film-serif); font-weight: 700; }
+.film-room .room-presence,.film-room .sync-label { color: var(--paper); }
+.film-room .pose-hint { color: var(--paper); background: #251b16e0; }
+.film-room .toolbar-shutter button { box-shadow: inset 0 -3px 0 #7f190e35; }
+.film-room .room-chat-shell { background: var(--surface-white); border-color: var(--line); color: var(--ink); }
+.film-room .room-chat-header,.film-room .room-chat-shell [role=log] > p {
+  background: var(--paper);
+  color: var(--quiet);
+}
+.film-room .room-chat-header h3 { font-size: 1.2rem; color: var(--ink); }
+.film-room .room-chat-shell form button { background: var(--ink); color: var(--paper); }
+.film-room .room-chat-shell form button:enabled:hover { background: var(--film-red); }
+
+.film-room .edit-stage {
+  background: radial-gradient(ellipse at center, #594337, var(--ink) 86%);
+}
+.film-room .edit-stage > div:first-child { background: var(--ink); }
+.film-room .edit-formats { background: #ead5b8; }
+.film-room .edit-brand > svg,.film-room .edit-brand span { color: var(--film-red); }
+.film-room .edit-tabs [aria-pressed=true],
+.film-room .edit-drawer button[aria-pressed=true] {
+  background: var(--film-orange);
+  color: var(--ink);
+  border-color: var(--film-red);
+}
+.film-room .edit-drawer button[aria-pressed=true] p { color: var(--ink); }
+.film-room .edit-drawer { scrollbar-color: #b7997c transparent; }
+.film-room .edit-footer .edit-export button:enabled { background: var(--film-red); color: var(--paper); }
+.film-room .edit-footer .edit-export button:enabled:hover { background: var(--ink); }
+.film-room :is(.retro-btn-teal,.ticket-icon:hover) { color: var(--ink); background: var(--film-orange); }
+.film-room :is(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--paper);
+}
