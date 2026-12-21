@@ -288,3 +288,190 @@
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   Physical Photobooth Dispenser Print Animation (.pb-dispenser-*)
+   Thermal roller step-feed emerging smoothly out of a recessed metal slot.
+   ========================================================================== */
+
+.pb-dispenser-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 12, 9, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: pb-disp-fade 180ms ease-out both;
+}
+
+.pb-dispenser-machine {
+  width: min(360px, 92vw);
+  padding: 18px 18px 16px;
+  background: linear-gradient(180deg, #33231C 0%, #251B16 100%);
+  border: 2px solid #0E0A08;
+  border-radius: 10px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 242, 217, 0.16);
+  color: #FFF2D9;
+  font-family: 'IBM Plex Mono', 'Courier Prime', ui-monospace, monospace;
+}
+
+.pb-dispenser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pb-dispenser-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.pb-dispenser-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF7546;
+  box-shadow: 0 0 8px #FF7546;
+  animation: pb-led-blink 360ms steps(2, end) infinite;
+}
+
+.pb-dispenser-led.is-ready {
+  background: #C4E986;
+  box-shadow: 0 0 9px #C4E986;
+  animation: none;
+}
+
+.pb-dispenser-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 242, 217, 0.62);
+}
+
+.pb-dispenser-slot {
+  position: relative;
+  z-index: 3;
+  height: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #140E0B 0%, #090605 55%, #2B1E18 100%);
+  border: 1.5px solid #0B0806;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 242, 217, 0.12);
+}
+
+.pb-dispenser-slot-lip {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: #020202;
+}
+
+.pb-dispenser-chute {
+  position: relative;
+  z-index: 2;
+  margin-top: -6px;
+  padding: 0 18px 14px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  min-height: 240px;
+  max-height: 58dvh;
+}
+
+.pb-dispenser-paper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transform-origin: top center;
+  will-change: transform;
+  animation: pb-strip-feed 2350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pb-dispenser-media {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 54dvh;
+  object-fit: contain;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+  background: #FFFFFF;
+}
+
+.pb-dispenser-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 242, 217, 0.14);
+}
+
+.pb-dispenser-hint {
+  font-size: 0.65rem;
+  color: rgba(255, 242, 217, 0.72);
+  letter-spacing: 0.04em;
+}
+
+.pb-dispenser-done {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid #251B16;
+  border-radius: 4px;
+  background: #FF7546;
+  color: #251B16;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pb-dispenser-done:hover {
+  background: #FFF2D9;
+}
+
+@keyframes pb-disp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pb-led-blink {
+  50% { opacity: 0.25; }
+}
+
+/* Authentic thermal printer step-feed with tiny paper sway at bottom */
+@keyframes pb-strip-feed {
+  0%   { transform: translateY(-102%) rotate(0deg); }
+  14%  { transform: translateY(-76%) rotate(-0.4deg); }
+  22%  { transform: translateY(-74%) rotate(-0.2deg); }
+  38%  { transform: translateY(-48%) rotate(0.45deg); }
+  46%  { transform: translateY(-46%) rotate(0.2deg); }
+  64%  { transform: translateY(-20%) rotate(-0.4deg); }
+  72%  { transform: translateY(-18%) rotate(-0.2deg); }
+  88%  { transform: translateY(1%) rotate(0.6deg); }
+  94%  { transform: translateY(0%) rotate(-0.3deg); }
+  100% { transform: translateY(0%) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-dispenser-backdrop,
+  .pb-dispenser-paper,
+  .pb-dispenser-led {
+    animation: none;
+  }
+  .pb-dispenser-paper {
+    transform: none;
+  }
+}

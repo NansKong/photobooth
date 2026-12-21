@@ -175,6 +175,56 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
 
   const [hasCopied, setHasCopied] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [dispenseState, setDispenseState] = useState<{
+    open: boolean;
+    url: string;
+    ownedUrl: boolean;
+    label: string;
+    isVideo: boolean;
+    ready: boolean;
+  } | null>(null);
+  const dispenseTimerRef = useRef<number | null>(null);
+
+  const closeDispenser = () => {
+    if (dispenseTimerRef.current !== null) {
+      window.clearTimeout(dispenseTimerRef.current);
+      dispenseTimerRef.current = null;
+    }
+    setDispenseState((prev) => {
+      if (prev?.ownedUrl && prev.url) URL.revokeObjectURL(prev.url);
+      return null;
+    });
+  };
+
+  const triggerDispenser = (url: string, ownedUrl: boolean, label: string, isVideo = false) => {
+    if (dispenseTimerRef.current !== null) {
+      window.clearTimeout(dispenseTimerRef.current);
+    }
+    setDispenseState((prev) => {
+      if (prev?.ownedUrl && prev.url) URL.revokeObjectURL(prev.url);
+      return { open: true, url, ownedUrl, label, isVideo, ready: false };
+    });
+    dispenseTimerRef.current = window.setTimeout(() => {
+      setDispenseState((prev) => (prev ? { ...prev, ready: true } : null));
+    }, 2350);
+  };
+
+  useEffect(() => {
+    if (!dispenseState?.open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeDispenser();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [dispenseState?.open]);
+
+  useEffect(() => {
+    return () => {
+      if (dispenseTimerRef.current !== null) {
+        window.clearTimeout(dispenseTimerRef.current);
+      }
+    };
+  }, []);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   // ref to the actual rendered image element for accurate drag coordinate mapping
@@ -763,15 +813,19 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
       try {
         const blob = await generateExportBlob();
         if (blob) {
+          const previewUrl = URL.createObjectURL(blob);
+          triggerDispenser(previewUrl, true, 'PHOTO STRIP · PNG');
           downloadImageBlob(blob, `photobooth-${roomId}-${theme}-${timestamp}.png`);
         }
       } finally {
         setIsExporting(false);
       }
     } else if (activeTab === 'gif' && gifBlob) {
+      if (gifUrl) triggerDispenser(gifUrl, false, 'LOOPING STRIP · GIF');
       downloadImageBlob(gifBlob, `photobooth-${roomId}-animation-${timestamp}.gif`);
     } else if (activeTab === 'video' && videoBlob) {
       const ext = videoBlob.type.includes('mp4') ? 'mp4' : 'webm';
+      if (videoUrl) triggerDispenser(videoUrl, false, `BOOTH REEL · ${ext.toUpperCase()}`, true);
       downloadImageBlob(videoBlob, `photobooth-${roomId}-video-${timestamp}.${ext}`);
     }
   };
@@ -1990,6 +2044,67 @@ export const CapturePreviewModal: React.FC<CapturePreviewModalProps> = ({
             >
               Back to Studio
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Physical Photobooth Dispenser Print Animation */}
+      {dispenseState?.open && (
+        <div
+          className="pb-dispenser-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Printing your photobooth strip"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeDispenser();
+          }}
+        >
+          <div className="pb-dispenser-machine">
+            <div className="pb-dispenser-head">
+              <span className="pb-dispenser-status">
+                <span className={`pb-dispenser-led ${dispenseState.ready ? 'is-ready' : ''}`} aria-hidden="true" />
+                <span>{dispenseState.ready ? 'SAVED TO DEVICE' : 'PRINTING STRIP…'}</span>
+              </span>
+              <span className="pb-dispenser-label">{dispenseState.label}</span>
+            </div>
+
+            <div className="pb-dispenser-slot" aria-hidden="true">
+              <div className="pb-dispenser-slot-lip" />
+            </div>
+
+            <div className="pb-dispenser-chute">
+              <div className="pb-dispenser-paper">
+                {dispenseState.isVideo ? (
+                  <video
+                    src={dispenseState.url}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="pb-dispenser-media"
+                  />
+                ) : (
+                  <img
+                    src={dispenseState.url}
+                    alt="Printed photobooth strip dispensing from slot"
+                    className="pb-dispenser-media"
+                  />
+                )}
+              </div>
+            </div>
+
+            <div className="pb-dispenser-foot">
+              <span className="pb-dispenser-hint">
+                {dispenseState.ready ? 'Check your downloads folder' : 'Feeding photo paper…'}
+              </span>
+              <button
+                type="button"
+                onClick={closeDispenser}
+                className="pb-dispenser-done"
+              >
+                {dispenseState.ready ? 'Done' : 'Close'}
+              </button>
+            </div>
           </div>
         </div>
       )}
