@@ -41,19 +41,9 @@
 
 .still {
   position: absolute;
-  inset: 0;
+  inset: -12% 0;
+  background: url('/retro-camera.webp') center / contain no-repeat;
   transform: rotate(-12deg);
-  border-radius: 9% / 13%;
-  background:
-    linear-gradient(105deg, #999, #eee, #8c8e91) top / 100% 24% no-repeat,
-    radial-gradient(circle at 58% 54%, #020606 7%, #163e44 12%, #111 16% 23%, #aaa 24%, #151515 25% 33%, #ddd 34%, #111 35%);
-  color: #161718;
-  font: bold italic 6cqw Georgia, serif;
-  padding: 2cqw 6cqw;
-}
-
-.still small {
-  font: 600 1.55cqw Arial, sans-serif;
 }
 
 .control {

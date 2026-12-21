@@ -2,7 +2,7 @@ import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import s from './VintageCamera.module.css';
 
-type Camera = ReturnType<typeof import('./rangefinder').mountCamera>;
+type Camera = Awaited<ReturnType<typeof import('./rangefinder').mountCamera>>;
 
 export default function VintageCamera() {
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -13,7 +13,7 @@ export default function VintageCamera() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     const node = backdropRef.current;
 
     const observer =
@@ -32,17 +32,19 @@ export default function VintageCamera() {
     if (observer && node) observer.observe(node);
 
     import('./rangefinder')
-      .then(({ mountCamera }) => {
-        if (!active || !canvas.current) return;
-        const mounted = mountCamera(canvas.current, false);
+      .then(async ({ mountCamera }) => {
+        if (controller.signal.aborted || !canvas.current) return;
+        const mounted = await mountCamera(canvas.current, controller.signal);
+        if (!mounted) return;
+        if (controller.signal.aborted) { mounted.dispose(); return; }
         camera.current = mounted;
         mounted.setVisible(visibleRef.current);
         setReady(true);
       })
-      .catch(() => setReady(false));
+      .catch(() => { if (!controller.signal.aborted) setReady(false); });
 
     return () => {
-      active = false;
+      controller.abort();
       observer?.disconnect();
       camera.current?.dispose();
       camera.current = null;
@@ -53,11 +55,7 @@ export default function VintageCamera() {
     <>
       <div ref={backdropRef} className={s.backdrop} aria-hidden="true">
         <div className={s.stage}>
-          {!ready && (
-            <div className={s.still}>
-              Retro <small>MADE IN HEARTS</small>
-            </div>
-          )}
+          {!ready && <div className={s.still} />}
           <canvas ref={canvas} />
         </div>
       </div>
