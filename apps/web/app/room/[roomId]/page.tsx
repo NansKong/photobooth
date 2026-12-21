@@ -768,49 +768,49 @@ export default function RoomPage() {
 
   // Step 3: The Main Shared Photobooth View
   return (
-    <main className={`relative flex flex-col items-center justify-between w-full h-[100dvh] max-h-[100dvh] overflow-hidden retro-pattern ${
+    <main className={`relative flex flex-col items-center justify-between w-full h-[100dvh] max-h-[100dvh] overflow-hidden retro-pattern booth-room ${
       isFullscreen ? 'py-1 px-1 sm:px-2' : 'py-1.5 sm:py-3 px-1 sm:px-2'
     } select-none`}>
       {/* Top Bar: Retro Status & Room Details */}
-      <header className={`w-full max-w-5xl px-2 sm:px-4 flex items-center justify-between z-30 pointer-events-auto shrink-0 transition-opacity ${
+      <header className={`w-full max-w-[1440px] booth-header px-2 sm:px-4 flex items-center justify-between z-30 pointer-events-auto shrink-0 transition-opacity ${
         isFullscreen ? 'opacity-85 hover:opacity-100' : ''
       }`}>
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <button
             onClick={() => setInWaitingRoom(true)}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#F4EFE6] border-2 border-[#282A2B] text-[11px] sm:text-xs font-retro text-[#282A2B] shadow-retro-sm hover:bg-[#EBE4D5] transition"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] text-[11px] sm:text-xs font-retro text-[#24231F] shadow-retro-sm hover:bg-[#EEE8DC] transition"
             title="Return to waiting lounge"
           >
             <span>Room #{room.id}</span>
           </button>
 
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-retro text-[#282A2B] bg-[#F4EFE6] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border-2 border-[#282A2B] shadow-retro-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse border border-[#282A2B]" />
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-retro text-[#24231F] bg-[#F8F5EE] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border-2 border-[#24231F] shadow-retro-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse border border-[#24231F]" />
             <span>{room.participants.length} <span className="hidden sm:inline">posing</span></span>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           {isSynchronized && (
-            <span className="hidden md:inline-flex items-center text-[11px] text-[#282A2B] font-mono px-3 py-1 rounded-xl bg-[#F4EFE6] border-2 border-[#282A2B] shadow-retro-sm">
+            <span className="hidden md:inline-flex items-center text-[11px] text-[#24231F] font-mono px-3 py-1 rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] shadow-retro-sm">
               Synced Shutter
             </span>
           )}
           <button
             type="button"
             onClick={() => setIsChatOpen((open) => !open)}
-            className="lg:hidden flex items-center gap-1 rounded-xl border-2 border-[#282A2B] bg-[#F4EFE6] p-1.5 text-[#282A2B] shadow-retro-sm"
+            className="lg:hidden flex items-center gap-1 rounded-xl border-2 border-[#24231F] bg-[#F8F5EE] p-1.5 text-[#24231F] shadow-retro-sm"
             aria-label="Toggle room chat"
             aria-expanded={isChatOpen}
           >
-            <MessageCircle className="h-4 w-4 text-[#D67C65]" />
+            <MessageCircle className="h-4 w-4 text-[#B84F3B]" />
           </button>
           <button
             onClick={() => setIsNetworkModalOpen(true)}
-            className="p-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-retro rounded-xl bg-[#F4EFE6] border-2 border-[#282A2B] text-[#282A2B] shadow-retro-sm hover:bg-[#EBE4D5] transition shrink-0 flex items-center gap-1"
+            className="p-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-retro rounded-xl bg-[#F8F5EE] border-2 border-[#24231F] text-[#24231F] shadow-retro-sm hover:bg-[#EEE8DC] transition shrink-0 flex items-center gap-1"
             title="Configure TURN Relay & Cross-Network Settings"
           >
-            <Globe className="w-3.5 h-3.5 text-[#6BA3A9]" />
+            <Globe className="w-3.5 h-3.5 text-[#54756B]" />
             <span className="hidden md:inline">Relay Setup</span>
           </button>
           <button
@@ -823,7 +823,7 @@ export default function RoomPage() {
       </header>
 
       {/* Center Hero: The Shared Photobooth Canvas */}
-      <div className={`relative flex-1 w-full max-w-[1440px] px-1 sm:px-4 flex items-center justify-center gap-3 min-h-0 z-10 overflow-hidden ${
+      <div className={`booth-canvas-frame relative flex-1 w-full max-w-[1440px] px-1 sm:px-4 flex items-center justify-center gap-3 min-h-0 z-10 overflow-hidden ${
         isFullscreen ? 'my-0.5' : 'my-1'
       }`}>
         <div className="min-w-0 flex-1 h-full flex items-center justify-center">

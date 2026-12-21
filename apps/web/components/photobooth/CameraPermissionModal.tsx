@@ -80,22 +80,22 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
   const isCameraReady = !!localStream && hasPermission;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md animate-fadeIn select-none overflow-y-auto">
-      <div className="w-full max-w-md retro-card p-5 sm:p-7 text-center relative my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 onboarding-shell backdrop-blur-md animate-fadeIn select-none overflow-y-auto">
+      <div className="w-full max-w-[500px] retro-card onboarding-card p-5 sm:p-8 text-center relative my-auto">
         {/* Header Icon */}
-        <div className="w-12 h-12 rounded-2xl bg-[#6BA3A9] border-2 border-[#282A2B] shadow-retro-sm flex items-center justify-center text-white mx-auto mb-2.5">
+        <div className="w-12 h-12 rounded-2xl bg-[#54756B] border-2 border-[#24231F] shadow-retro-sm flex items-center justify-center text-white mx-auto mb-2.5">
           <Camera className="w-6 h-6" />
         </div>
 
-        <h2 className="font-retro text-2xl sm:text-3xl text-[#282A2B] tracking-wide">
-          GET READY TO POSE
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#24231F] tracking-tight">
+          Get ready to pose.
         </h2>
-        <p className="text-[#282A2B]/80 text-xs sm:text-sm mt-1 max-w-xs mx-auto font-medium">
-          Check your camera preview, set your nickname, and step into the vintage photobooth.
+        <p className="text-[#24231F]/80 text-xs sm:text-sm mt-1 max-w-xs mx-auto font-medium">
+          Check your camera, choose a name, and join the room.
         </p>
 
         {/* Live Camera Preview Box (Polaroid Framed) */}
-        <div className="my-4 w-full aspect-video rounded-xl overflow-hidden bg-[#282A2B] border-2 border-[#282A2B] relative shadow-inner flex items-center justify-center">
+        <div className="my-4 w-full aspect-video rounded-xl overflow-hidden bg-[#24231F] border-2 border-[#24231F] relative shadow-inner flex items-center justify-center">
           {isCameraReady ? (
             <>
               <video
@@ -105,7 +105,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
                 muted
                 className={`w-full h-full object-cover ${facingMode === 'user' ? '-scale-x-100' : ''}`}
               />
-              <div className="absolute bottom-2 left-2 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4EFE6] border border-[#282A2B] text-[10px] font-retro text-[#282A2B] shadow-sm">
+              <div className="absolute bottom-2 left-2 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8F5EE] border border-[#24231F] text-[10px] font-retro text-[#24231F] shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 {isVirtualStream ? 'DEMO CAMERA • READY' : 'CAMERA READY • KODAK COLOR'}
               </div>
@@ -115,10 +115,10 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
                 <button
                   type="button"
                   onClick={onToggleFacing}
-                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#F4EFE6] border border-[#282A2B] text-[#282A2B] shadow-retro-sm hover:bg-white active:scale-95 transition"
+                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#F8F5EE] border border-[#24231F] text-[#24231F] shadow-retro-sm hover:bg-white active:scale-95 transition"
                   title="Flip camera"
                 >
-                  <SwitchCamera className="w-4 h-4 text-[#D67C65]" />
+                  <SwitchCamera className="w-4 h-4 text-[#B84F3B]" />
                 </button>
               )}
             </>
@@ -126,14 +126,14 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
             <div className="flex flex-col items-center p-4 text-center w-full">
               {isLoading ? (
                 <>
-                  <Loader2 className="w-8 h-8 text-[#D67C65] animate-spin mb-2" />
-                  <p className="text-xs text-[#F4EFE6] font-retro tracking-wide">Connecting to camera...</p>
-                  <p className="text-[11px] text-[#F4EFE6]/60 mt-1 font-mono">Initializing video source</p>
+                  <Loader2 className="w-8 h-8 text-[#B84F3B] animate-spin mb-2" />
+                  <p className="text-xs text-[#F8F5EE] font-retro tracking-wide">Connecting to camera...</p>
+                  <p className="text-[11px] text-[#F8F5EE]/60 mt-1 font-mono">Initializing video source</p>
                 </>
               ) : error ? (
                 <div className="flex flex-col items-center max-w-xs">
-                  <AlertCircle className="w-7 h-7 text-[#D67C65] mb-2" />
-                  <p className="text-[11px] sm:text-xs text-[#F4EFE6] leading-relaxed font-medium">
+                  <AlertCircle className="w-7 h-7 text-[#B84F3B] mb-2" />
+                  <p className="text-[11px] sm:text-xs text-[#F8F5EE] leading-relaxed font-medium">
                     {error}
                   </p>
 
@@ -151,9 +151,9 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
                       <button
                         type="button"
                         onClick={onUseDemoCamera}
-                        className="px-3.5 py-1.5 rounded-xl retro-btn-cream text-xs font-bold text-[#282A2B]"
+                        className="px-3.5 py-1.5 rounded-xl retro-btn-cream text-xs font-bold text-[#24231F]"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#DDA853] inline mr-1" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#BA985D] inline mr-1" />
                         <span>Use Demo Camera</span>
                       </button>
                     )}
@@ -161,9 +161,9 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
                 </div>
               ) : (
                 <div className="flex flex-col items-center max-w-xs">
-                  <Camera className="w-8 h-8 text-[#DDA853] mb-2 animate-bounce" />
-                  <p className="text-xs text-[#F4EFE6] font-retro tracking-wider">CAMERA ACCESS REQUIRED</p>
-                  <p className="text-[11px] text-[#F4EFE6]/70 mt-0.5">
+                  <Camera className="w-8 h-8 text-[#BA985D] mb-2 animate-bounce" />
+                  <p className="text-xs text-[#F8F5EE] font-retro tracking-wider">CAMERA ACCESS REQUIRED</p>
+                  <p className="text-[11px] text-[#F8F5EE]/70 mt-0.5">
                     Tap below to allow camera & microphone access in your browser.
                   </p>
 
@@ -181,9 +181,9 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
                       <button
                         type="button"
                         onClick={onUseDemoCamera}
-                        className="w-full sm:w-auto px-3.5 py-2 rounded-xl retro-btn-cream text-xs font-bold text-[#282A2B] shadow-retro-sm"
+                        className="w-full sm:w-auto px-3.5 py-2 rounded-xl retro-btn-cream text-xs font-bold text-[#24231F] shadow-retro-sm"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#DDA853] inline mr-1" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#BA985D] inline mr-1" />
                         <span>Use Demo Camera</span>
                       </button>
                     )}
@@ -209,15 +209,15 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
           <button
             type="button"
             onClick={() => setShowHelp(!showHelp)}
-            className="text-[11px] font-mono text-[#282A2B]/70 hover:text-[#D67C65] underline flex items-center gap-1 mx-auto"
+            className="text-[11px] font-mono text-[#24231F]/70 hover:text-[#B84F3B] underline flex items-center gap-1 mx-auto"
           >
             <Info className="w-3 h-3" />
             <span>{showHelp ? 'Hide permission guide' : 'Camera permission blocked? Tap for help'}</span>
           </button>
 
           {showHelp && (
-            <div className="mt-2 p-3 rounded-xl bg-white border border-[#282A2B]/20 text-[11px] text-[#282A2B]/80 font-mono space-y-1.5 animate-fadeIn">
-              <p className="font-bold text-[#282A2B]">How to allow camera:</p>
+            <div className="mt-2 p-3 rounded-xl bg-white border border-[#24231F]/20 text-[11px] text-[#24231F]/80 font-mono space-y-1.5 animate-fadeIn">
+              <p className="font-bold text-[#24231F]">How to allow camera:</p>
               <p>• <strong>iPhone / iPad (Safari):</strong> Tap the <strong>aA</strong> icon in the search bar ➔ Website Settings ➔ Camera ➔ Set to <strong>Allow</strong>.</p>
               <p>• <strong>Android (Chrome):</strong> Tap the <strong>Lock / Settings</strong> icon next to the URL ➔ Permissions ➔ Camera ➔ <strong>Allow</strong>.</p>
               <p>• <strong>Desktop:</strong> Click the camera icon on the right/left of the address bar and click <strong>Always Allow</strong>.</p>
@@ -226,14 +226,14 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
         </div>
 
         {/* Server Connection Status Banner */}
-        <div className="mb-4 flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#F4EFE6] border border-[#282A2B]/20 text-xs font-mono">
+        <div className="mb-4 flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#F8F5EE] border border-[#24231F]/20 text-xs font-mono">
           <div className="flex items-center gap-1.5">
             <span
               className={`w-2 h-2 rounded-full ${
-                isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-[#DDA853] animate-ping'
+                isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-[#BA985D] animate-ping'
               }`}
             />
-            <span className="text-[#282A2B] text-[11px] font-bold">
+            <span className="text-[#24231F] text-[11px] font-bold">
               {isConnected
                 ? 'Server Connected'
                 : 'Connecting to Server...'}
@@ -244,10 +244,10 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
             <button
               type="button"
               onClick={() => setIsNetworkModalOpen(true)}
-              className="text-[10px] font-bold text-[#282A2B] hover:text-[#D67C65] flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#282A2B]/20 bg-white/70 hover:bg-white transition"
+              className="text-[10px] font-bold text-[#24231F] hover:text-[#B84F3B] flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#24231F]/20 bg-white/70 hover:bg-white transition"
               title="Configure TURN Relay & Cross-Network Settings"
             >
-              <Globe className="w-3 h-3 text-[#6BA3A9]" />
+              <Globe className="w-3 h-3 text-[#54756B]" />
               <span>Relay Setup</span>
             </button>
 
@@ -255,7 +255,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
               <button
                 type="button"
                 onClick={onRetryConnection}
-                className="text-[11px] font-bold text-[#D67C65] hover:underline flex items-center gap-0.5"
+                className="text-[11px] font-bold text-[#B84F3B] hover:underline flex items-center gap-0.5"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Retry</span>
@@ -279,7 +279,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
         {/* Name Input & Join Form */}
         <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3">
           <div className="text-left">
-            <label className="block text-xs font-retro text-[#282A2B] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-retro text-[#24231F] uppercase tracking-wider mb-1">
               Your Display Name
             </label>
             <input
@@ -289,7 +289,7 @@ export const CameraPermissionModal: React.FC<CameraPermissionModalProps> = ({
               placeholder="e.g. Alex, Maya, Jordan"
               maxLength={24}
               required
-              className="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-[#282A2B] text-[#282A2B] placeholder-[#282A2B]/40 focus:outline-none focus:border-[#D67C65] text-sm font-semibold shadow-inner transition"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-[#24231F] text-[#24231F] placeholder-[#24231F]/40 focus:outline-none focus:border-[#B84F3B] text-sm font-semibold shadow-inner transition"
             />
           </div>
 
