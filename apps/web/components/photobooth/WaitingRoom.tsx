@@ -47,7 +47,7 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
           <section>
             <div className="eyebrow"><span className="eyebrow-line" /> THE ROOM IS OPEN</div>
             <h1 className="waiting-title mt-4">Ready to <em>pose?</em></h1>
-            <p className="mt-5 max-w-[510px] text-sm leading-relaxed text-[#706B63] sm:text-base">Share the link or room code so your friends can join you on camera.</p>
+            <p className="mt-5 max-w-[510px] text-sm leading-relaxed text-[#4A4D45] sm:text-base">Share the link or room code so your friends or partner can join you live from anywhere.</p>
 
             <div className="invite-ticket mt-8">
               <div className="ticket-label"><span>YOUR ROOM CODE</span><span>SHARE THIS WITH FRIENDS</span></div>

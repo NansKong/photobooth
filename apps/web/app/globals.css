@@ -343,3 +343,50 @@ h1, h2, h3, .font-retro { font-family: var(--font-retro); }
 .presence-live { display: inline-flex; align-items: center; gap: 6px; color: var(--quiet); font-size: .6rem; font-weight: 800; letter-spacing: .12em; }
 .presence-live span { width: 6px; height: 6px; border-radius: 50%; background: #568266; }
 .waiting-note { border-radius: 12px; background: #f1f2eb; padding: 13px; color: var(--quiet); font-size: .75rem; line-height: 1.5; }
+
+/* Retrobooth 2026 landing-harmonized theme override */
+:root {
+  --retro-teal: #4A4D45;
+  --retro-teal-bg: #0D0E0C;
+  --retro-cream: #F5F4EF;
+  --retro-cream-paper: #EBEAE3;
+  --retro-terracotta: #000000;
+  --retro-charcoal: #000000;
+  --retro-mustard: #C4E986;
+  --font-retro: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: #F5F4EF;
+  color: #000000;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, .font-retro { font-family: var(--font-retro); }
+.font-serif { font-family: 'Plus Jakarta Sans', sans-serif; }
+.font-mono { font-family: 'Courier Prime', monospace; }
+
+.retro-card,
+.retro-card-sm {
+  background: #FFFFFF;
+  border: 1px solid #E3E2DA;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .07), 0 2px 8px rgba(0, 0, 0, .03);
+  border-radius: 24px;
+}
+
+.retro-btn-terracotta,
+.retro-btn-cream,
+.retro-btn-teal {
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.retro-btn-terracotta { background: #000000; color: #FFFFFF; }
+.retro-btn-terracotta:hover { background: #1E201C; }
+.retro-btn-cream { background: #F5F4EF; color: #000000; border-color: #E3E2DA; }
+.retro-btn-cream:hover { background: #FFFFFF; }
+.retro-btn-teal { background: #C4E986; color: #000000; }
+.retro-btn-teal:hover { background: #B5DC74; }

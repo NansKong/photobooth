@@ -61,3 +61,230 @@
 @keyframes booth-fade-in {
   from { opacity: 0; }
 }
+
+/* ==========================================================================
+   Retrobooth Editorial Landing (.rb-landing) Motion Layer
+   Pure CSS transitions/animations + IntersectionObserver [data-reveal].
+   GPU-composited properties only (transform, opacity, clip-path).
+   ========================================================================== */
+
+.rb-landing {
+  --rb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rb-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Tactile feedback for buttons, pill CTAs, links & interactive cards */
+.rb-landing :is(button, a) {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease,
+    transform 140ms var(--rb-ease-out);
+}
+
+/* Process 01-04 tabs & mode filter pills: interruptible CSS transitions */
+.rb-landing :is([role="tab"], [aria-pressed], .rb-process-tab, .rb-filter-pill) {
+  transition:
+    color 220ms var(--rb-ease-in-out),
+    background-color 220ms var(--rb-ease-in-out),
+    border-color 220ms var(--rb-ease-in-out),
+    transform 140ms var(--rb-ease-out);
+}
+
+.rb-landing :is([role="tabpanel"], .rb-process-panel-inner) {
+  transition:
+    opacity 220ms var(--rb-ease-out),
+    transform 220ms var(--rb-ease-out);
+}
+
+.rb-landing .rb-mode-card {
+  transition:
+    opacity 220ms var(--rb-ease-out),
+    transform 240ms var(--rb-ease-out),
+    box-shadow 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Tactile press feedback */
+  .rb-landing :is(button:enabled, a):active {
+    transform: scale(0.97);
+  }
+
+  /* One-shot Hero Entrance Choreography (non-blocking, fill-mode: both) */
+  .rb-landing [data-hero-anim="wordmark"] {
+    animation: rb-wordmark-in 620ms var(--rb-ease-out) both;
+  }
+
+  /* Camera backdrop fades opacity ONLY so Pause/Play button is never trapped in a stacking context */
+  .rb-landing [data-hero-anim="camera"] > div[aria-hidden] {
+    animation: rb-fade-in 560ms var(--rb-ease-out) 80ms both;
+  }
+
+  .rb-landing [data-hero-anim="nav"] {
+    animation: rb-nav-in 460ms var(--rb-ease-out) 120ms both;
+  }
+
+  .rb-landing [data-hero-anim="left"] {
+    animation: rb-rise-in 480ms var(--rb-ease-out) 160ms both;
+  }
+
+  .rb-landing [data-hero-anim="right"] {
+    animation: rb-rise-in 480ms var(--rb-ease-out) 210ms both;
+  }
+
+  .rb-landing [data-hero-anim="meta"] {
+    animation: rb-fade-in 420ms var(--rb-ease-out) 240ms both;
+  }
+
+  /* Single-pass IntersectionObserver scroll reveals */
+  .rb-landing [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 520ms var(--rb-ease-out),
+      transform 520ms var(--rb-ease-out);
+  }
+
+  .rb-landing [data-reveal][data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Optional non-uniform shrinking stagger for card groups */
+  .rb-landing [data-reveal-delay="1"][data-revealed="true"],
+  .rb-landing .rb-stagger > [data-reveal]:nth-child(2)[data-revealed="true"] {
+    transition-delay: 50ms;
+  }
+
+  .rb-landing [data-reveal-delay="2"][data-revealed="true"],
+  .rb-landing .rb-stagger > [data-reveal]:nth-child(3)[data-revealed="true"] {
+    transition-delay: 95ms;
+  }
+
+  .rb-landing [data-reveal-delay="3"][data-revealed="true"],
+  .rb-landing .rb-stagger > [data-reveal]:nth-child(n + 4)[data-revealed="true"] {
+    transition-delay: 135ms;
+  }
+
+  /* Keyed step panel subtle swap enter */
+  .rb-landing .rb-process-panel-inner {
+    animation: rb-panel-in 240ms var(--rb-ease-out) both;
+  }
+
+  /* Native <dialog> modal open/close (centered; safe pointer-events when closed) */
+  .rb-landing :is(dialog, .rb-dialog):not([open]) {
+    pointer-events: none;
+  }
+
+  .rb-landing :is(dialog, .rb-dialog)[open] {
+    opacity: 1;
+    transform: scale(1);
+    animation: rb-dialog-enter 220ms var(--rb-ease-out) both;
+  }
+
+  .rb-landing :is(dialog, .rb-dialog)[open]::backdrop {
+    opacity: 1;
+    animation: rb-fade-in 200ms var(--rb-ease-out) both;
+  }
+}
+
+@keyframes rb-dialog-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hover transforms gated strictly to hover-capable fine pointers */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rb-landing :is(button, a) :is(.lucide-arrow-right, .rb-arrow) {
+    transition: transform 180ms var(--rb-ease-out);
+  }
+
+  .rb-landing :is(button:enabled, a):hover :is(.lucide-arrow-right, .rb-arrow) {
+    transform: translateX(3px);
+  }
+}
+
+/* Full reduced-motion parity: immediate visibility, opacity-only transitions */
+@media (prefers-reduced-motion: reduce) {
+  .rb-landing [data-hero-anim="wordmark"],
+  .rb-landing [data-hero-anim="camera"] > div[aria-hidden],
+  .rb-landing [data-hero-anim="nav"],
+  .rb-landing [data-hero-anim="left"],
+  .rb-landing [data-hero-anim="right"],
+  .rb-landing [data-hero-anim="meta"] {
+    animation: rb-fade-in 180ms ease both;
+    animation-delay: 0ms;
+  }
+
+  .rb-landing [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rb-landing :is(button, a):is(:hover, :active),
+  .rb-landing :is(button, a) :is(.lucide-arrow-right, .rb-arrow) {
+    transform: none;
+  }
+
+  .rb-landing :is([role="tabpanel"], .rb-process-panel-inner) {
+    animation: rb-fade-in 140ms ease both;
+    transition: opacity 140ms ease;
+    transform: none;
+  }
+
+  .rb-landing :is(dialog, .rb-dialog) {
+    transform: none;
+    transition:
+      opacity 160ms ease,
+      display 160ms allow-discrete,
+      overlay 160ms allow-discrete;
+  }
+
+  .rb-landing :is(dialog, .rb-dialog)[open] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rb-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+@keyframes rb-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rb-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes rb-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rb-fade-in {
+  from {
+    opacity: 0;
+  }
+}

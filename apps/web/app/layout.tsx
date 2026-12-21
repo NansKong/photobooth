@@ -6,9 +6,9 @@ import './booth-motion.css';
 export const metadata: Metadata = {
   title: 'Retrobooth — Photos Together, From Anywhere',
   description:
-    'Take photos together in real time even when you are miles apart. P2P WebRTC video, synchronized captures, and shared virtual environments.',
+    'Take photos together in real time even when you are miles apart. P2P WebRTC video, synchronized captures, and shared virtual photobooth strips.',
   keywords: ['photobooth', 'multiplayer photobooth', 'webrtc', 'virtual photobooth', 'realtime camera'],
-  authors: [{ name: 'Virtual Photobooth' }],
+  authors: [{ name: 'Retrobooth' }],
   openGraph: {
     title: 'Retrobooth — Photos Together, From Anywhere',
     description: 'A playful digital photobooth for friends across the globe with synchronized captures.',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#20211D',
+  themeColor: '#F5F4EF',
 };
 
 export default function RootLayout({
@@ -29,7 +29,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased selection:bg-[#E3F58C] selection:text-[#20211D]">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen antialiased selection:bg-[#C4E986] selection:text-black">
         {children}
       </body>
     </html>

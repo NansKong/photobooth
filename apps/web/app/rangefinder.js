@@ -103,7 +103,6 @@ function buildCamera() {
   for(const x of [-2.24,-1.7]) for(const y of [.59,-1.27]) dial(.149,.15,black,x,y,-1);
   label('MENU',.63,.16,-1.99,-.37,-1.172,Math.PI,'white');
 
-
   const ridges = surface(1024,16,ctx=>{
     for(let i=0;i<1024;i+=8) {
       ctx.fillStyle='#333'; ctx.fillRect(i,0,8,16);
@@ -178,16 +177,20 @@ export function mountCamera(canvas, paused) {
   const eye = new T.PerspectiveCamera(30,1,.1,50);
   eye.position.z=16.5;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0, last=0, angle=-.69;
+  let frame=0, last=0, angle=-.69, visible=true;
+  function shouldAnimate() {
+    return !paused && visible && !motion.matches && !document.hidden;
+  }
   function render(time=0) {
     if(last && time) angle += Math.min(time-last,50)*Math.PI/21000;
     last=time;
     model.rotation.set(.31+.055*Math.sin(angle),angle,-.235,'ZXY');
     renderer.render(scene,eye);
-    if(!paused && !motion.matches && !document.hidden) frame=requestAnimationFrame(render);
+    if(shouldAnimate()) frame=requestAnimationFrame(render);
   }
   function update() {
     cancelAnimationFrame(frame);
+    if(!shouldAnimate()) last=0;
     render();
   }
   const resize = new ResizeObserver(()=>{
@@ -204,6 +207,12 @@ export function mountCamera(canvas, paused) {
   motion.addEventListener('change',update);
   return {
     pause(value) { paused=value; update(); },
+    setVisible(value) {
+      const next = Boolean(value);
+      if (visible === next) return;
+      visible = next;
+      update();
+    },
     dispose() {
       cancelAnimationFrame(frame);
       resize.disconnect();

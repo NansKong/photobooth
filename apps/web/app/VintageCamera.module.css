@@ -1,34 +1,113 @@
 .backdrop {
-  position: fixed; inset: 0; pointer-events: none; overflow: hidden;
-  background: radial-gradient(ellipse at 54% 40%, #999893, #505150 49%, #181919 95%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: transparent;
 }
+
 .backdrop::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, #090a0a55, transparent 23%, #07090999 54%, #0b0c0cec);
+  display: none;
 }
+
 .stage {
-  position: absolute; top: 42%; left: 50%; width: min(68vw, 106vh, 1180px);
-  aspect-ratio: 100/55; container-type: inline-size;
-  transform: translate(-50%, -50%); perspective: 2400px;
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(54vw, 78vh, 840px);
+  aspect-ratio: 100 / 55;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+  perspective: 2400px;
 }
+
 .stage::before {
-  content: ''; position: absolute; inset: 114% 3% -35%;
-  background: radial-gradient(ellipse,#060707b5,transparent 69%); transform: rotate(-7deg);
+  content: '';
+  position: absolute;
+  inset: 112% 6% -30%;
+  background: radial-gradient(ellipse, rgba(22, 24, 18, 0.28), transparent 68%);
+  transform: rotate(-7deg);
 }
-.stage canvas { position:absolute; width:126%; height:auto; aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-50%); }
+
+.stage canvas {
+  position: absolute;
+  width: 126%;
+  height: auto;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .still {
-  position:absolute; inset:0; transform:rotate(-12deg); border-radius:9% / 13%;
-  background:linear-gradient(105deg,#999,#eee,#8c8e91) top / 100% 24% no-repeat,
-    radial-gradient(circle at 58% 54%,#020606 7%,#163e44 12%,#111 16% 23%,#aaa 24%,#151515 25% 33%,#ddd 34%,#111 35%);
-  color:#161718; font:bold italic 6cqw Georgia,serif; padding:2cqw 6cqw;
+  position: absolute;
+  inset: 0;
+  transform: rotate(-12deg);
+  border-radius: 9% / 13%;
+  background:
+    linear-gradient(105deg, #999, #eee, #8c8e91) top / 100% 24% no-repeat,
+    radial-gradient(circle at 58% 54%, #020606 7%, #163e44 12%, #111 16% 23%, #aaa 24%, #151515 25% 33%, #ddd 34%, #111 35%);
+  color: #161718;
+  font: bold italic 6cqw Georgia, serif;
+  padding: 2cqw 6cqw;
 }
-.still small { font:600 1.55cqw Arial,sans-serif; }
+
+.still small {
+  font: 600 1.55cqw Arial, sans-serif;
+}
+
 .control {
-  position:fixed; right:4vw; bottom:24px; z-index:5; width:44px; height:44px;
-  display:grid; place-items:center; border-radius:50%; border:1px solid #fff6;
-  color:white; background:#12131380;
+  position: absolute;
+  right: clamp(20px, 4vw, 48px);
+  bottom: 64px;
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  background: rgba(24, 24, 20, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-@media (max-aspect-ratio: 1/1) {
-  .stage { width: 84vw; top:36%; perspective: 260vw; }
+
+.control:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
-@media (prefers-reduced-motion:reduce) { .control { display:none; } }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .control:hover {
+    background: rgba(24, 24, 20, 0.68);
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .control:active {
+    transform: scale(0.95);
+  }
+}
+
+@media (max-width: 768px) {
+  .stage {
+    width: min(86vw, 48vh, 480px);
+    top: 44%;
+    perspective: 260vw;
+  }
+
+  .control {
+    right: 16px;
+    bottom: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    display: none;
+  }
+}
